@@ -1,0 +1,160 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Adhikaar backend - scheme eligibility engine and document pre-check
+  (API Gateway HTTP API + one Lambda + DynamoDB + S3 + Textract). Free Tier friendly.
+
+Parameters:
+  TextractRegion:
+    Type: String
+    Default: ap-south-1
+    Description: >
+      Region used for Amazon Textract. Textract is available in ap-south-1 (Mumbai);
+      set to us-east-1 if your account/region reports it as unavailable. Documents are
+      sent as bytes, so the bucket and Textract may be in different regions.
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: CORS origin for the API and upload bucket (e.g. https://main.xxxx.amplifyapp.com). "*" for the hackathon.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 29
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref SchemesTable
+        BUCKET_NAME: !Ref UploadsBucket
+        TEXTRACT_REGION: !Ref TextractRegion
+        LOG_LEVEL: INFO
+
+Resources:
+  # ---------------------------------------------------------------- API ----
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type]
+        MaxAge: 3600
+      # Throttle to protect the Free Tier from abuse / runaway loops.
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  # One small Lambda with an internal router: one cold start, one log group.
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/
+      Handler: app.lambda_handler
+      Description: Adhikaar API router (health, schemes, eligibility, upload-url, verify)
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SchemesTable
+        - Statement:
+            - Sid: UploadObjects
+              Effect: Allow
+              Action: [s3:PutObject, s3:GetObject]
+              Resource: !Sub "${UploadsBucket.Arn}/uploads/*"
+            - Sid: Ocr
+              Effect: Allow
+              Action: textract:DetectDocumentText
+              Resource: "*"   # Textract does not support resource-level permissions
+      Events:
+        Health:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /health, Method: GET }
+        Schemes:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /schemes, Method: GET }
+        Eligibility:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /eligibility, Method: POST }
+        UploadUrl:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /upload-url, Method: POST }
+        Verify:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /verify, Method: POST }
+
+  ApiFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ApiFunction}
+      RetentionInDays: 7
+
+  # --------------------------------------------------------------- DATA ----
+  SchemesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+
+  UploadsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins: [!Ref AllowedOrigin]
+            AllowedMethods: [PUT]
+            AllowedHeaders: ["*"]
+            ExposedHeaders: [ETag]
+            MaxAge: 3000
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireUploadsAfterOneDay
+            Status: Enabled
+            ExpirationInDays: 1
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  UploadsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref UploadsBucket
+      PolicyDocument:
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt UploadsBucket.Arn
+              - !Sub "${UploadsBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+Outputs:
+  ApiUrl:
+    Description: Base URL for frontend/js/config.js API_BASE (no trailing slash)
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
+  BucketName:
+    Description: S3 bucket for temporary document uploads (auto-deleted after 1 day)
+    Value: !Ref UploadsBucket
+  TableName:
+    Description: DynamoDB table holding schemes (seed with scripts/seed.py)
+    Value: !Ref SchemesTable

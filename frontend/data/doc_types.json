@@ -1,0 +1,186 @@
+{
+  "items": [
+    {
+      "type": "aadhaar",
+      "label": "Aadhaar Card",
+      "label_hi": "आधार कार्ड",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "aadhaar_number",
+        "dob_or_age"
+      ]
+    },
+    {
+      "type": "income_certificate",
+      "label": "Income Certificate",
+      "label_hi": "आय प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": 12,
+      "checks": [
+        "name_match",
+        "income_limit",
+        "issue_date_validity"
+      ]
+    },
+    {
+      "type": "caste_certificate",
+      "label": "Caste / Community Certificate",
+      "label_hi": "जाति प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "category_match"
+      ]
+    },
+    {
+      "type": "domicile_certificate",
+      "label": "Domicile / Nativity Certificate",
+      "label_hi": "निवास प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "state_match"
+      ]
+    },
+    {
+      "type": "marksheet",
+      "label": "Marksheet",
+      "label_hi": "अंकपत्र",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "marks_threshold"
+      ]
+    },
+    {
+      "type": "bank_passbook",
+      "label": "Bank Passbook (first page)",
+      "label_hi": "बैंक पासबुक",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "ifsc_present",
+        "account_number_present"
+      ]
+    },
+    {
+      "type": "photo",
+      "label": "Passport-size Photograph",
+      "label_hi": "पासपोर्ट आकार फोटो",
+      "verifiable": false,
+      "validity_months": null,
+      "checks": []
+    },
+    {
+      "type": "signature",
+      "label": "Signature",
+      "label_hi": "हस्ताक्षर",
+      "verifiable": false,
+      "validity_months": null,
+      "checks": []
+    },
+    {
+      "type": "ration_card",
+      "label": "Ration Card (BPL / AAY / PHH)",
+      "label_hi": "राशन कार्ड",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "state_match"
+      ]
+    },
+    {
+      "type": "disability_certificate",
+      "label": "Disability Certificate / UDID Card",
+      "label_hi": "दिव्यांगता प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "disability_percent"
+      ]
+    },
+    {
+      "type": "land_record",
+      "label": "Land Record (Patta / Khatauni / RoR)",
+      "label_hi": "भूमि अभिलेख",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "state_match"
+      ]
+    },
+    {
+      "type": "fee_receipt",
+      "label": "Fee Receipt",
+      "label_hi": "शुल्क रसीद",
+      "verifiable": true,
+      "validity_months": 12,
+      "checks": [
+        "name_match",
+        "issue_date_validity"
+      ]
+    },
+    {
+      "type": "bonafide_certificate",
+      "label": "Bonafide / Study Certificate",
+      "label_hi": "बोनाफाइड (अध्ययन) प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": 12,
+      "checks": [
+        "name_match",
+        "issue_date_validity"
+      ]
+    },
+    {
+      "type": "birth_certificate",
+      "label": "Birth Certificate",
+      "label_hi": "जन्म प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "dob_or_age"
+      ]
+    },
+    {
+      "type": "death_certificate",
+      "label": "Death Certificate of Spouse",
+      "label_hi": "पति/पत्नी का मृत्यु प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match"
+      ]
+    },
+    {
+      "type": "first_graduate_certificate",
+      "label": "First Graduate Certificate",
+      "label_hi": "प्रथम स्नातक प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match",
+        "state_match"
+      ]
+    },
+    {
+      "type": "service_certificate",
+      "label": "Parent's Service / Ex-servicemen Certificate",
+      "label_hi": "अभिभावक का सेवा प्रमाण पत्र",
+      "verifiable": true,
+      "validity_months": null,
+      "checks": [
+        "name_match"
+      ]
+    }
+  ]
+}

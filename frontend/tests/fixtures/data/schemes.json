@@ -1,0 +1,34 @@
+{
+  "version": "test",
+  "items": [
+    { "id": "pm-kisan", "type": "scheme", "name": "PM-KISAN Samman Nidhi", "name_hi": "पीएम किसान", "category": "agriculture",
+      "level": "central", "state": null, "summary": "Income support for farmers", "benefits": "₹6,000/yr",
+      "eligibility_text": ["Farmer with land"],
+      "rules": { "all": [
+        { "field": "occupation", "op": "eq", "value": "farmer", "label": "You are a farmer" },
+        { "field": "land_acres", "op": "gt", "value": 0, "label": "You own cultivable land" } ] },
+      "documents": [{ "type": "aadhaar", "required": true }, { "type": "land_record", "required": true }],
+      "apply_url": "https://pmkisan.gov.in/", "source_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "deadline": "Open all year", "exam_spec_id": null, "tags": ["farmer"] },
+    { "id": "nsp-post-matric-sc", "type": "scholarship", "name": "Post-Matric Scholarship for SC Students", "name_hi": "अनुसूचित जाति छात्रवृत्ति",
+      "category": "education", "level": "central", "state": null, "summary": "", "benefits": "",
+      "eligibility_text": [],
+      "rules": { "all": [
+        { "field": "category", "op": "in", "value": ["SC"], "label": "You belong to SC" },
+        { "field": "annual_income", "op": "lte", "value": 250000, "label": "Family income up to ₹2.5 lakh" },
+        { "field": "is_student", "op": "is_true", "label": "You are a student" },
+        { "any": [
+          { "field": "education_level", "op": "in", "value": ["class_11_12", "diploma", "ug", "pg", "phd"], "label": "Studying class 11 or above" },
+          { "field": "last_exam_percent", "op": "gte", "value": 50, "label": "Scored at least 50%" } ] } ] },
+      "documents": [{ "type": "caste_certificate", "required": true }, { "type": "income_certificate", "required": true }, { "type": "marksheet", "required": true }],
+      "apply_url": "https://scholarships.gov.in/", "source_url": "https://scholarships.gov.in/", "deadline": "31 Dec", "exam_spec_id": null, "tags": [] },
+    { "id": "tn-pudhumai-penn", "type": "scholarship", "name": "Pudhumai Penn", "name_hi": "पुदुमई पेण", "category": "education",
+      "level": "state", "state": "TN", "summary": "", "benefits": "₹1,000/month",
+      "rules": { "all": [ { "field": "gender", "op": "eq", "value": "female", "label": "You are female" } ] },
+      "documents": [], "apply_url": "", "source_url": "", "deadline": "", "exam_spec_id": null, "tags": [] },
+    { "id": "neet-ug", "type": "exam", "name": "NEET (UG)", "name_hi": "नीट", "category": "exam", "level": "central", "state": null,
+      "rules": { "all": [ { "field": "age", "op": "gte", "value": 17, "label": "At least 17 years old" } ] },
+      "documents": [], "exam_spec_id": "neet-ug" },
+    { "id": "open-to-all", "type": "scheme", "name": "Ayushman Info", "category": "health", "level": "central", "state": null, "rules": {} }
+  ]
+}

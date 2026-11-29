@@ -1,0 +1,92 @@
+{
+  "version": "test",
+  "items": [
+    {
+      "id": "pm-kisan", "type": "scheme", "name": "PM-KISAN Samman Nidhi", "name_hi": "पीएम किसान",
+      "category": "agriculture", "level": "central", "state": null,
+      "ministry": "Ministry of Agriculture & Farmers Welfare", "summary": "Income support for farmers.",
+      "benefits": "₹6,000 per year", "eligibility_text": ["Farmer with cultivable land"],
+      "rules": { "all": [
+        { "field": "occupation", "op": "eq", "value": "farmer", "label": "You are a farmer" },
+        { "field": "land_acres", "op": "gt", "value": 0, "label": "You own cultivable land" }
+      ]},
+      "documents": [ { "type": "aadhaar", "required": true }, { "type": "land_record", "required": true } ],
+      "apply_url": "https://pmkisan.gov.in/", "source_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "deadline": "Open all year", "exam_spec_id": null, "tags": ["farmer"]
+    },
+    {
+      "id": "nsp-post-matric-sc", "type": "scholarship", "name": "Post Matric Scholarship for SC Students", "name_hi": "",
+      "category": "education", "level": "central", "state": null, "ministry": "MoSJE",
+      "summary": "Scholarship for SC students in class 11 and above.", "benefits": "Fees + maintenance",
+      "eligibility_text": ["SC", "Income up to ₹2.5 lakh"],
+      "rules": { "all": [
+        { "field": "category", "op": "eq", "value": "SC", "label": "You belong to SC" },
+        { "field": "annual_income", "op": "lte", "value": 250000, "label": "Family income up to ₹2,50,000" },
+        { "field": "is_student", "op": "is_true", "label": "You are a student" },
+        { "field": "education_level", "op": "in", "value": ["class_11_12", "diploma", "ug", "pg", "phd"], "label": "Studying class 11 or above" }
+      ]},
+      "documents": [ { "type": "aadhaar", "required": true }, { "type": "income_certificate", "required": true },
+                     { "type": "caste_certificate", "required": true }, { "type": "marksheet", "required": true } ],
+      "apply_url": "https://scholarships.gov.in/", "source_url": "https://scholarships.gov.in/",
+      "deadline": "31 Dec", "exam_spec_id": null, "tags": ["sc"]
+    },
+    {
+      "id": "tn-bc-mbc-scholarship", "type": "scholarship", "name": "TN BC/MBC Post-Matric Scholarship", "name_hi": "",
+      "category": "education", "level": "state", "state": "TN", "ministry": "BC, MBC & Minorities Welfare Dept, Tamil Nadu",
+      "summary": "For BC/MBC/DNC students of Tamil Nadu.", "benefits": "Fee reimbursement",
+      "eligibility_text": ["OBC (BC/MBC/DNC)", "Income up to ₹2.5 lakh", "50% marks"],
+      "rules": { "all": [
+        { "field": "state", "op": "eq", "value": "TN", "label": "You live in Tamil Nadu" },
+        { "field": "category", "op": "in", "value": ["OBC"], "label": "You belong to BC/MBC/DNC (OBC)" },
+        { "field": "annual_income", "op": "lte", "value": 250000, "label": "Family income up to ₹2,50,000" },
+        { "field": "last_exam_percent", "op": "gte", "value": 50, "label": "At least 50% in last exam" },
+        { "field": "age", "op": "between", "value": [16, 30], "label": "Age 16–30" }
+      ]},
+      "documents": [ { "type": "aadhaar", "required": true }, { "type": "income_certificate", "required": true },
+                     { "type": "caste_certificate", "required": true }, { "type": "marksheet", "required": true },
+                     { "type": "bank_passbook", "required": true } ],
+      "apply_url": "https://umis.tn.gov.in/", "source_url": "https://www.bcmbcmw.tn.gov.in/",
+      "deadline": "As notified", "exam_spec_id": null, "tags": ["tn"]
+    },
+    {
+      "id": "pm-awas-gramin", "type": "scheme", "name": "PM Awas Yojana - Gramin", "name_hi": "",
+      "category": "housing", "level": "central", "state": null, "ministry": "MoRD",
+      "summary": "Pucca house for rural poor.", "benefits": "₹1.2 lakh assistance",
+      "eligibility_text": ["Rural", "BPL or low income"],
+      "rules": { "all": [
+        { "field": "area", "op": "eq", "value": "rural", "label": "You live in a rural area" },
+        { "any": [
+          { "field": "bpl", "op": "is_true", "label": "You have a BPL / ration card" },
+          { "field": "annual_income", "op": "lt", "value": 300000, "label": "Family income below ₹3,00,000" }
+        ]}
+      ]},
+      "documents": [ { "type": "aadhaar", "required": true }, { "type": "ration_card", "required": false } ],
+      "apply_url": "https://pmayg.nic.in/", "source_url": "https://pmayg.nic.in/",
+      "deadline": "Open", "exam_spec_id": null, "tags": []
+    },
+    {
+      "id": "jee-main", "type": "exam", "name": "JEE Main", "name_hi": "",
+      "category": "exam", "level": "central", "state": null, "ministry": "NTA",
+      "summary": "Engineering entrance exam.", "benefits": "Admission to NITs/IIITs",
+      "eligibility_text": ["Class 12"], "rules": {},
+      "documents": [ { "type": "photo", "required": true }, { "type": "signature", "required": true } ],
+      "apply_url": "https://jeemain.nta.nic.in/", "source_url": "https://jeemain.nta.nic.in/",
+      "deadline": "Nov", "exam_spec_id": "jee-main", "tags": []
+    },
+    {
+      "id": "pm-disability-pension", "type": "scheme", "name": "Indira Gandhi National Disability Pension", "name_hi": "",
+      "category": "disability", "level": "central", "state": null, "ministry": "MoRD",
+      "summary": "Pension for persons with severe disability.", "benefits": "₹300/month",
+      "eligibility_text": ["80% disability", "BPL", "Age 18-79"],
+      "rules": { "all": [
+        { "field": "disability", "op": "is_true", "label": "You have a disability" },
+        { "field": "disability_percent", "op": "gte", "value": 80, "label": "Disability of 80% or more" },
+        { "field": "bpl", "op": "is_true", "label": "You are BPL" },
+        { "field": "age", "op": "between", "value": [18, 79], "label": "Age 18–79" }
+      ]},
+      "documents": [ { "type": "disability_certificate", "required": true } ],
+      "apply_url": "https://nsap.nic.in/", "source_url": "https://nsap.nic.in/",
+      "deadline": "Open", "exam_spec_id": null, "tags": []
+    }
+  ]
+}

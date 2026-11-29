@@ -1,0 +1,709 @@
+{
+  "items": [
+    {
+      "id": "jee-main",
+      "name": "JEE Main",
+      "body": "National Testing Agency",
+      "official_url": "https://jeemain.nta.nic.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Passport size photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": "3.5:4.5",
+          "notes": "Recent colour photo, white background, 80% face (with ears) visible, no cap/goggles."
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 30,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "Running signature in black/blue ink on white paper; capital letters not allowed."
+        },
+        {
+          "key": "class10_cert",
+          "label": "Class 10 certificate / marksheet",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 50,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "Used for date-of-birth verification."
+        },
+        {
+          "key": "category_cert",
+          "label": "Category certificate (SC/ST/OBC-NCL/EWS)",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 50,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        },
+        {
+          "key": "pwd_cert",
+          "label": "PwD certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 50,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        }
+      ]
+    },
+    {
+      "id": "neet-ug",
+      "name": "NEET (UG)",
+      "body": "National Testing Agency",
+      "official_url": "https://neet.nta.nic.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Passport size photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": "3.5:4.5",
+          "notes": "White background, 80% face visible including ears, name and date of photo NOT required."
+        },
+        {
+          "key": "postcard_photo",
+          "label": "Postcard size photograph (4\" x 6\")",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": "4:6",
+          "notes": "Same photo as passport size; used on admit card."
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 4,
+          "max_kb": 30,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "Running hand, black ink; capital letters not allowed."
+        },
+        {
+          "key": "left_hand_impression",
+          "label": "Left hand fingers & thumb impression",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "All four fingers and thumb, clear, on white paper."
+        },
+        {
+          "key": "right_hand_impression",
+          "label": "Right hand fingers & thumb impression",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "All four fingers and thumb, clear, on white paper."
+        },
+        {
+          "key": "class10_cert",
+          "label": "Class 10 passing certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 50,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        },
+        {
+          "key": "category_cert",
+          "label": "Category certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 50,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        },
+        {
+          "key": "pwd_cert",
+          "label": "PwBD certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 50,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        }
+      ]
+    },
+    {
+      "id": "cuet-ug",
+      "name": "CUET (UG)",
+      "body": "National Testing Agency",
+      "official_url": "https://cuet.nta.nic.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Passport size photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": "3.5:4.5",
+          "notes": "Recent colour photo, white background, 80% face (with ears) visible, no cap/goggles."
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 4,
+          "max_kb": 30,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "Black ink on white paper."
+        },
+        {
+          "key": "category_cert",
+          "label": "Category certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 50,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        },
+        {
+          "key": "pwd_cert",
+          "label": "PwBD certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 50,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        }
+      ]
+    },
+    {
+      "id": "clat-ug",
+      "name": "CLAT (UG)",
+      "body": "Consortium of National Law Universities",
+      "official_url": "https://consortiumofnlus.ac.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Passport size photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 20,
+          "max_kb": 50,
+          "width": 200,
+          "height": 230,
+          "aspect": null,
+          "notes": "Recent colour photo, light/white background."
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 20,
+          "width": 140,
+          "height": 60,
+          "aspect": null,
+          "notes": "Black ink on white paper."
+        },
+        {
+          "key": "category_cert",
+          "label": "Category certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 10,
+          "max_kb": 500,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable. Size limit not clearly published — kept conservative."
+        },
+        {
+          "key": "pwd_cert",
+          "label": "PwD certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 10,
+          "max_kb": 500,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "GATE",
+      "body": "IISc / IITs (organising institute)",
+      "official_url": "https://goaps.iitg.ac.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 20,
+          "max_kb": 200,
+          "width": 480,
+          "height": 640,
+          "aspect": "3:4",
+          "notes": "Colour passport photo, face covers 60–70% of frame; minimum 240x320 px."
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 5,
+          "max_kb": 30,
+          "width": 560,
+          "height": 160,
+          "aspect": "7:2",
+          "notes": "Black/blue ink on white paper; minimum 280x80 px."
+        },
+        {
+          "key": "category_cert",
+          "label": "Category certificate (SC/ST/OBC-NCL/EWS)",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 10,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        },
+        {
+          "key": "pwd_cert",
+          "label": "PwD / Dyslexic certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 10,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        },
+        {
+          "key": "photo_id",
+          "label": "Valid photo ID (Aadhaar/PAN/Passport)",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 10,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "upsc",
+      "name": "UPSC (CSE / NDA / CDS / other exams)",
+      "body": "Union Public Service Commission",
+      "official_url": "https://upsconline.nic.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 20,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": "1:1",
+          "notes": "Between 350x350 and 1000x1000 px; taken within last 10 days; name & date on photo as per notice."
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 20,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": "1:1",
+          "notes": "Between 350x350 and 1000x1000 px; black ink."
+        },
+        {
+          "key": "photo_id",
+          "label": "Photo ID card (Aadhaar / Voter ID / PAN / Passport / DL)",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 20,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "ssc",
+      "name": "SSC (CGL / CHSL / MTS / GD)",
+      "body": "Staff Selection Commission",
+      "official_url": "https://ssc.gov.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading. On the new SSC portal the photo is captured live during application.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 20,
+          "max_kb": 50,
+          "width": null,
+          "height": null,
+          "aspect": "3.5:4.5",
+          "notes": "Live photo captured via webcam/app on new portal; this spec is for OTR fallback. No cap/spectacles."
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 20,
+          "width": null,
+          "height": null,
+          "aspect": "3:1",
+          "notes": "6.0 cm x 2.0 cm, black ink."
+        },
+        {
+          "key": "pwd_cert",
+          "label": "PwBD certificate",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 10,
+          "max_kb": 300,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "If applicable."
+        }
+      ]
+    },
+    {
+      "id": "tnpsc",
+      "name": "TNPSC (Group 1/2/4 etc.)",
+      "body": "Tamil Nadu Public Service Commission",
+      "official_url": "https://www.tnpscexams.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 20,
+          "max_kb": 50,
+          "width": null,
+          "height": null,
+          "aspect": "3.5:4.5",
+          "notes": "Recent colour photo, 3.5 cm x 4.5 cm, 200 DPI."
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 20,
+          "width": null,
+          "height": null,
+          "aspect": "3:1",
+          "notes": "Black ink, approx. 6 cm x 2 cm."
+        },
+        {
+          "key": "certificate",
+          "label": "Certificates (SSLC, community, etc.)",
+          "formats": [
+            "pdf"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "Upload in the OTR / document upload section."
+        }
+      ]
+    },
+    {
+      "id": "nsp",
+      "name": "National Scholarship Portal (NSP) documents",
+      "body": "Ministry of Electronics & IT / Ministry of Education",
+      "official_url": "https://scholarships.gov.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Student photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        },
+        {
+          "key": "income_cert",
+          "label": "Income certificate",
+          "formats": [
+            "pdf",
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        },
+        {
+          "key": "caste_cert",
+          "label": "Caste / community certificate",
+          "formats": [
+            "pdf",
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        },
+        {
+          "key": "marksheet",
+          "label": "Previous year marksheet",
+          "formats": [
+            "pdf",
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        },
+        {
+          "key": "fee_receipt",
+          "label": "Fee receipt",
+          "formats": [
+            "pdf",
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        },
+        {
+          "key": "bonafide",
+          "label": "Bonafide / study certificate",
+          "formats": [
+            "pdf",
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        },
+        {
+          "key": "bank_passbook",
+          "label": "Bank passbook first page",
+          "formats": [
+            "pdf",
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "tn-esevai",
+      "name": "Tamil Nadu e-Sevai certificate application",
+      "body": "Tamil Nadu e-Governance Agency (TNeGA)",
+      "official_url": "https://www.tnesevai.tn.gov.in/",
+      "notice_note": "As per the latest information bulletin available to us; specs change every year — verify with the official bulletin before uploading.",
+      "files": [
+        {
+          "key": "photo",
+          "label": "Applicant photograph",
+          "formats": [
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 5,
+          "max_kb": 50,
+          "width": null,
+          "height": null,
+          "aspect": "3.5:4.5",
+          "notes": ""
+        },
+        {
+          "key": "proof",
+          "label": "Supporting document (Aadhaar, ration card, etc.)",
+          "formats": [
+            "pdf",
+            "jpg",
+            "jpeg"
+          ],
+          "min_kb": 10,
+          "max_kb": 200,
+          "width": null,
+          "height": null,
+          "aspect": null,
+          "notes": "Each supporting document as a single file."
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "name": "Custom (add your own slots)",
+      "body": "",
+      "official_url": "",
+      "notice_note": "Add the limits given in your exam or portal's notice.",
+      "files": []
+    }
+  ]
+}

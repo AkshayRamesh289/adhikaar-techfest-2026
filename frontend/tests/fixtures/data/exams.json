@@ -1,0 +1,8 @@
+{ "items": [
+  { "id": "neet-ug", "name": "NEET (UG)", "body": "NTA", "official_url": "https://neet.nta.nic.in/", "notice_note": "",
+    "files": [
+      { "key": "photo", "label": "Photo", "formats": ["jpg","jpeg"], "min_kb": 10, "max_kb": 50, "width": 200, "height": 230, "aspect": null, "notes": "" },
+      { "key": "category_cert", "label": "Category certificate", "formats": ["pdf"], "min_kb": 10, "max_kb": 300, "width": null, "height": null, "aspect": null, "notes": "" }
+    ] },
+  { "id": "custom", "name": "Custom", "files": [] }
+]}

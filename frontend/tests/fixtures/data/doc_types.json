@@ -1,0 +1,7 @@
+{ "items": [
+  { "type": "aadhaar", "label": "Aadhaar Card", "label_hi": "आधार कार्ड", "verifiable": true, "validity_months": null, "checks": ["name_match", "aadhaar_number", "dob_or_age"] },
+  { "type": "income_certificate", "label": "Income Certificate", "label_hi": "आय प्रमाण पत्र", "verifiable": true, "validity_months": 12, "checks": ["name_match", "income_limit", "issue_date_validity"] },
+  { "type": "caste_certificate", "label": "Caste Certificate", "label_hi": "जाति प्रमाण पत्र", "verifiable": true, "validity_months": null, "checks": ["name_match", "category_match", "issue_date_validity"] },
+  { "type": "marksheet", "label": "Marksheet", "label_hi": "अंकपत्र", "verifiable": true, "validity_months": null, "checks": ["name_match", "marks_threshold"] },
+  { "type": "photo", "label": "Photograph", "label_hi": "फ़ोटो", "verifiable": false, "validity_months": null, "checks": [] }
+]}

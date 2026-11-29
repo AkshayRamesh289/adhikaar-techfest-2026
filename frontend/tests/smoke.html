@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Adhikaar logic smoke test</title></head>
+<body>
+<p id="status">loading…</p>
+<script type="module">
+  import * as reducer from "../js/reducer.js";
+  import * as api from "../js/api.js";
+  import * as data from "../js/data.js";
+  window.reducer = reducer; window.api = api; window.data = data;
+
+  // Helpers used by the Playwright smoke script.
+  window.makeNoisyJpeg = async (w, h, q = 0.95) => {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#c33"); g.addColorStop(1, "#33c");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    const img = ctx.getImageData(0, 0, w, h);
+    for (let i = 0; i < img.data.length; i += 4) { const n = (Math.random() - 0.5) * 80; img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n; }
+    ctx.putImageData(img, 0, 0);
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q));
+    return new File([blob], "big-photo.jpg", { type: "image/jpeg" });
+  };
+  window.makeFlatPng = async (w, h) => {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#000"; ctx.font = "40px serif"; ctx.fillText("R. Kumar", 10, h / 2);
+    const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+    return new File([blob], "sign.png", { type: "image/png" });
+  };
+  window.makeTextImage = async (lines) => {
+    const c = document.createElement("canvas"); c.width = 1400; c.height = 120 + lines.length * 56;
+    const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#111"; ctx.font = "36px Arial, sans-serif";
+    lines.forEach((l, i) => ctx.fillText(l, 40, 80 + i * 56));
+    const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+    return new File([blob], "income.png", { type: "image/png" });
+  };
+  window.makeBigPdf = async (pages = 2) => {
+    const PDFLib = await reducer.loadPdfLib();
+    const doc = await PDFLib.PDFDocument.create();
+    for (let p = 0; p < pages; p++) {
+      const f = await window.makeNoisyJpeg(2000, 2800, 0.95);
+      const img = await doc.embedJpg(new Uint8Array(await f.arrayBuffer()));
+      const page = doc.addPage([595, 842]);
+      page.drawImage(img, { x: 0, y: 0, width: 595, height: 842 });
+    }
+    const bytes = await doc.save();
+    return new File([bytes], "cert.pdf", { type: "application/pdf" });
+  };
+  window.dims = async (blob) => { const b = await createImageBitmap(blob); return [b.width, b.height]; };
+  document.getElementById("status").textContent = "ready";
+  window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,4078 @@
+{
+  "version": "2026-11-29",
+  "items": [
+    {
+      "id": "pm-kisan",
+      "type": "scheme",
+      "name": "PM-KISAN Samman Nidhi",
+      "name_hi": "प्रधानमंत्री किसान सम्मान निधि",
+      "category": "agriculture",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Agriculture & Farmers Welfare",
+      "summary": "Direct income support of ₹6,000 a year to land-holding farmer families.",
+      "benefits": "₹6,000 per year in three instalments of ₹2,000, paid directly to the bank account (DBT).",
+      "eligibility_text": [
+        "Land-holding farmer family with cultivable land in their name",
+        "Excluded: income-tax payers, constitutional post holders, serving/retired government employees (except Group D/MTS), professionals like doctors, engineers, lawyers, CAs",
+        "Pensioners getting ₹10,000+ per month are excluded",
+        "e-KYC and Aadhaar-seeded bank account mandatory"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "occupation",
+            "op": "eq",
+            "value": "farmer",
+            "label": "You are a farmer"
+          },
+          {
+            "field": "land_acres",
+            "op": "gt",
+            "value": 0,
+            "label": "You own cultivable land"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "land_record",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://pmkisan.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "farmer",
+        "dbt",
+        "income-support"
+      ]
+    },
+    {
+      "id": "pmay-g",
+      "type": "scheme",
+      "name": "Pradhan Mantri Awaas Yojana – Gramin (PMAY-G)",
+      "name_hi": "प्रधानमंत्री आवास योजना – ग्रामीण",
+      "category": "housing",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Rural Development",
+      "summary": "Financial assistance to houseless and kutcha-house families in rural areas to build a pucca house.",
+      "benefits": "₹1.20 lakh (plains) / ₹1.30 lakh (hilly, NE & difficult areas) for house construction, plus 90–95 days of MGNREGA wages and ₹12,000 for a toilet via SBM-G.",
+      "eligibility_text": [
+        "Rural household that is houseless or living in a kutcha/dilapidated house",
+        "Selected from SECC 2011 / Awaas+ survey lists, verified by the Gram Sabha",
+        "Excluded: families with a pucca house, motor vehicle, KCC limit ≥ ₹50,000, a government employee, or any member earning more than ₹15,000 per month",
+        "House is sanctioned in the name of the woman or jointly"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "area",
+            "op": "eq",
+            "value": "rural",
+            "label": "You live in a rural area"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 180000,
+            "label": "No family member earns over ₹15,000/month (income up to ₹1.8 lakh)"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": false
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://pmayg.nic.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pmay-g",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "housing",
+        "rural"
+      ]
+    },
+    {
+      "id": "pmay-u-2",
+      "type": "scheme",
+      "name": "Pradhan Mantri Awas Yojana – Urban 2.0",
+      "name_hi": "प्रधानमंत्री आवास योजना – शहरी 2.0",
+      "category": "housing",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Housing & Urban Affairs",
+      "summary": "Help for urban EWS, LIG and MIG families who do not own a pucca house anywhere in India to build, buy or rent a home.",
+      "benefits": "Central assistance of up to ₹2.5 lakh per unit under Beneficiary-Led Construction / Affordable Housing Partnership; interest subsidy on home loans under the Interest Subsidy Scheme (ISS).",
+      "eligibility_text": [
+        "Urban family (husband, wife, unmarried children) with no pucca house anywhere in India",
+        "EWS: income up to ₹3 lakh; LIG: ₹3–6 lakh; MIG: ₹6–9 lakh per year",
+        "Must not have availed any housing scheme benefit in the last 20 years"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "area",
+            "op": "eq",
+            "value": "urban",
+            "label": "You live in an urban area"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 900000,
+            "label": "Family income up to ₹9 lakh (EWS/LIG/MIG)"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://pmay-urban.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pmay-u",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "housing",
+        "urban",
+        "home-loan"
+      ]
+    },
+    {
+      "id": "ab-pmjay",
+      "type": "scheme",
+      "name": "Ayushman Bharat – PM Jan Arogya Yojana (AB PM-JAY)",
+      "name_hi": "आयुष्मान भारत – प्रधानमंत्री जन आरोग्य योजना",
+      "category": "health",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Health & Family Welfare (National Health Authority)",
+      "summary": "Free cashless hospital treatment up to ₹5 lakh per family per year at empanelled hospitals.",
+      "benefits": "Health cover of ₹5 lakh per family per year for secondary and tertiary hospitalisation; all senior citizens aged 70+ get an additional ₹5 lakh cover (Ayushman Vay Vandana card) regardless of income.",
+      "eligibility_text": [
+        "Families listed under SECC 2011 deprivation criteria or the state's expanded beneficiary list (e.g. NFSA/AAY ration card holders)",
+        "All citizens aged 70 years and above, irrespective of income",
+        "Check your name at beneficiary.nha.gov.in"
+      ],
+      "rules": {
+        "any": [
+          {
+            "field": "bpl",
+            "op": "is_true",
+            "label": "You hold a BPL / AAY / PHH ration card"
+          },
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 70,
+            "label": "You are 70 years or older"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": false
+        }
+      ],
+      "apply_url": "https://beneficiary.nha.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/ab-pmjay",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "health",
+        "insurance",
+        "senior-citizen"
+      ]
+    },
+    {
+      "id": "pmuy",
+      "type": "scheme",
+      "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+      "name_hi": "प्रधानमंत्री उज्ज्वला योजना",
+      "category": "women",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Petroleum & Natural Gas",
+      "summary": "Deposit-free LPG connection for adult women from poor households.",
+      "benefits": "Free LPG connection (deposit-free cylinder, regulator, pipe), first refill and stove free; targeted subsidy on up to 9 refills a year.",
+      "eligibility_text": [
+        "Woman aged 18 years or above",
+        "From a poor household: SC/ST, PMAY-G, AAY, forest dwellers, most backward classes, tea garden tribes, river island residents, or any poor family via 14-point declaration",
+        "No other LPG connection in the same household"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": "You are a woman"
+          },
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": "You are 18 or older"
+          },
+          {
+            "any": [
+              {
+                "field": "bpl",
+                "op": "is_true",
+                "label": "Your family has a BPL / AAY ration card"
+              },
+              {
+                "field": "category",
+                "op": "in",
+                "value": [
+                  "SC",
+                  "ST"
+                ],
+                "label": "You belong to SC/ST"
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://www.pmuy.gov.in/",
+      "source_url": "https://www.pmuy.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "women",
+        "lpg",
+        "clean-fuel"
+      ]
+    },
+    {
+      "id": "sukanya-samriddhi",
+      "type": "scheme",
+      "name": "Sukanya Samriddhi Yojana",
+      "name_hi": "सुकन्या समृद्धि योजना",
+      "category": "women",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Finance (Department of Economic Affairs)",
+      "summary": "High-interest small savings account for a girl child, opened by parent/guardian.",
+      "benefits": "Interest of 8.2% p.a. (revised quarterly), tax-free under Section 80C (EEE); deposit ₹250 to ₹1.5 lakh per year; matures 21 years after opening.",
+      "eligibility_text": [
+        "Girl child below 10 years of age",
+        "Account opened by parent or legal guardian at a post office or authorised bank",
+        "Maximum two accounts per family (three in case of twins/triplets)"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": "The account holder is a girl"
+          },
+          {
+            "field": "age",
+            "op": "lt",
+            "value": 10,
+            "label": "Girl is below 10 years"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "birth_certificate",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        }
+      ],
+      "apply_url": "https://www.indiapost.gov.in/Financial/Pages/Content/Sukanya-Samriddhi-Account.aspx",
+      "source_url": "https://www.nsiindia.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "girl-child",
+        "savings"
+      ]
+    },
+    {
+      "id": "apy",
+      "type": "scheme",
+      "name": "Atal Pension Yojana (APY)",
+      "name_hi": "अटल पेंशन योजना",
+      "category": "pension",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Finance (PFRDA)",
+      "summary": "Guaranteed monthly pension of ₹1,000–₹5,000 after age 60 for workers who contribute regularly.",
+      "benefits": "Guaranteed pension of ₹1,000 to ₹5,000 per month from age 60; same pension to spouse after death, and corpus to nominee.",
+      "eligibility_text": [
+        "Indian citizen aged 18 to 40 years",
+        "Savings bank / post office account",
+        "Not an income-tax payer (from 1 Oct 2022)"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              18,
+              40
+            ],
+            "label": "You are between 18 and 40 years"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://www.npscra.nsdl.co.in/scheme-details.php",
+      "source_url": "https://www.pfrda.org.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "pension",
+        "unorganised-sector"
+      ]
+    },
+    {
+      "id": "pmjjby",
+      "type": "scheme",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "name_hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+      "category": "social_welfare",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Finance (Department of Financial Services)",
+      "summary": "Low-cost life insurance of ₹2 lakh for ₹436 a year, auto-debited from your bank account.",
+      "benefits": "Life cover of ₹2 lakh on death due to any cause for a premium of ₹436 per year.",
+      "eligibility_text": [
+        "Age 18 to 50 years (cover continues till 55 if enrolled before 50)",
+        "Savings bank or post office account with auto-debit consent"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              18,
+              50
+            ],
+            "label": "You are between 18 and 50 years"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://www.jansuraksha.gov.in/",
+      "source_url": "https://www.jansuraksha.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "insurance",
+        "life-cover"
+      ]
+    },
+    {
+      "id": "pmsby",
+      "type": "scheme",
+      "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+      "name_hi": "प्रधानमंत्री सुरक्षा बीमा योजना",
+      "category": "social_welfare",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Finance (Department of Financial Services)",
+      "summary": "Accident insurance of ₹2 lakh for just ₹20 a year.",
+      "benefits": "₹2 lakh for accidental death or total disability, ₹1 lakh for partial permanent disability; premium ₹20 per year.",
+      "eligibility_text": [
+        "Age 18 to 70 years",
+        "Savings bank or post office account with auto-debit consent"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              18,
+              70
+            ],
+            "label": "You are between 18 and 70 years"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://www.jansuraksha.gov.in/",
+      "source_url": "https://www.jansuraksha.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "insurance",
+        "accident-cover"
+      ]
+    },
+    {
+      "id": "pmmy",
+      "type": "scheme",
+      "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+      "name_hi": "प्रधानमंत्री मुद्रा योजना",
+      "category": "business",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Finance (Department of Financial Services)",
+      "summary": "Collateral-free loans up to ₹20 lakh for non-farm micro and small businesses.",
+      "benefits": "Loans without collateral: Shishu up to ₹50,000, Kishore ₹50,000–₹5 lakh, Tarun ₹5–10 lakh, Tarun Plus ₹10–20 lakh (for those who repaid a Tarun loan).",
+      "eligibility_text": [
+        "Indian citizen 18+ with a business plan for an income-generating non-farm activity (manufacturing, trading, services, allied agriculture)",
+        "Not a defaulter to any bank",
+        "Apply at any bank, NBFC, MFI or on the Udyamimitra portal"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": "You are 18 or older"
+          },
+          {
+            "field": "occupation",
+            "op": "in",
+            "value": [
+              "self_employed",
+              "unemployed",
+              "homemaker",
+              "labourer",
+              "other"
+            ],
+            "label": "You run or want to start your own small business"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://www.udyamimitra.in/",
+      "source_url": "https://www.mudra.org.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "loan",
+        "business",
+        "self-employment"
+      ]
+    },
+    {
+      "id": "stand-up-india",
+      "type": "scheme",
+      "name": "Stand-Up India",
+      "name_hi": "स्टैंड-अप इंडिया",
+      "category": "business",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Finance (Department of Financial Services)",
+      "summary": "Bank loans of ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs starting a new enterprise.",
+      "benefits": "Composite loan (term + working capital) of ₹10 lakh to ₹1 crore for a greenfield enterprise in manufacturing, services, trading or agri-allied activities.",
+      "eligibility_text": [
+        "SC/ST and/or woman entrepreneur aged 18+",
+        "Greenfield (first-time) enterprise; for companies, 51% stake held by SC/ST or woman",
+        "Not a defaulter to any bank"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": "You are 18 or older"
+          },
+          {
+            "any": [
+              {
+                "field": "gender",
+                "op": "eq",
+                "value": "female",
+                "label": "You are a woman"
+              },
+              {
+                "field": "category",
+                "op": "in",
+                "value": [
+                  "SC",
+                  "ST"
+                ],
+                "label": "You belong to SC/ST"
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        }
+      ],
+      "apply_url": "https://www.standupmitra.in/",
+      "source_url": "https://www.standupmitra.in/Home/SUISchemes",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "loan",
+        "women",
+        "sc-st",
+        "entrepreneur"
+      ]
+    },
+    {
+      "id": "pm-vishwakarma",
+      "type": "scheme",
+      "name": "PM Vishwakarma",
+      "name_hi": "पीएम विश्वकर्मा",
+      "category": "business",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Micro, Small & Medium Enterprises",
+      "summary": "Recognition, training, toolkit and cheap credit for traditional artisans and craftspeople in 18 trades.",
+      "benefits": "PM Vishwakarma certificate & ID; skill training with ₹500/day stipend; ₹15,000 toolkit e-voucher; collateral-free loans of ₹1 lakh and ₹2 lakh at 5% interest; digital and marketing support.",
+      "eligibility_text": [
+        "Artisan/craftsperson working with hands and tools in one of 18 trades (carpenter, blacksmith, potter, cobbler, tailor, barber, mason, washerman, etc.)",
+        "Minimum age 18 years; one member per family",
+        "Not in government service; not availed PMEGP/PM SVANidhi/Mudra loans in last 5 years"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": "You are 18 or older"
+          },
+          {
+            "field": "occupation",
+            "op": "in",
+            "value": [
+              "self_employed",
+              "labourer"
+            ],
+            "label": "You work as a self-employed artisan / craftsperson"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": false
+        }
+      ],
+      "apply_url": "https://pmvishwakarma.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pmv",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "artisan",
+        "loan",
+        "skill"
+      ]
+    },
+    {
+      "id": "pm-svanidhi",
+      "type": "scheme",
+      "name": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+      "name_hi": "पीएम स्वनिधि",
+      "category": "business",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Housing & Urban Affairs",
+      "summary": "Collateral-free working capital loans for urban street vendors.",
+      "benefits": "Working-capital loans in three tranches (₹15,000, ₹25,000, ₹50,000 under the restructured scheme); 7% interest subsidy; cashback on digital transactions; UPI-linked RuPay credit card for repeat borrowers.",
+      "eligibility_text": [
+        "Street vendor in an urban / peri-urban area",
+        "Holding a Certificate of Vending / ID from the Urban Local Body, or a Letter of Recommendation"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "area",
+            "op": "eq",
+            "value": "urban",
+            "label": "You vend in an urban area"
+          },
+          {
+            "field": "occupation",
+            "op": "eq",
+            "value": "self_employed",
+            "label": "You are self-employed (street vendor)"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://pmsvanidhi.mohua.gov.in/",
+      "source_url": "https://pmsvanidhi.mohua.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "street-vendor",
+        "loan",
+        "urban"
+      ]
+    },
+    {
+      "id": "ignoaps",
+      "type": "scheme",
+      "name": "Indira Gandhi National Old Age Pension Scheme (NSAP)",
+      "name_hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+      "category": "pension",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Rural Development (NSAP)",
+      "summary": "Monthly pension for elderly people from BPL households.",
+      "benefits": "Central share ₹200/month (age 60–79) and ₹500/month (80+); most states add a top-up.",
+      "eligibility_text": [
+        "Age 60 years or above",
+        "Belongs to a Below Poverty Line household",
+        "Apply through Gram Panchayat / municipality / state social welfare portal"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 60,
+            "label": "You are 60 or older"
+          },
+          {
+            "field": "bpl",
+            "op": "is_true",
+            "label": "Your family is Below Poverty Line"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "birth_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://nsap.nic.in/",
+      "source_url": "https://nsap.nic.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "pension",
+        "senior-citizen",
+        "nsap"
+      ]
+    },
+    {
+      "id": "ignwps",
+      "type": "scheme",
+      "name": "Indira Gandhi National Widow Pension Scheme (NSAP)",
+      "name_hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन योजना",
+      "category": "pension",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Rural Development (NSAP)",
+      "summary": "Monthly pension for widows from BPL households.",
+      "benefits": "Central share ₹300/month (₹500/month at 80+); states add their own top-up.",
+      "eligibility_text": [
+        "Widow aged 40 to 79 years",
+        "Belongs to a BPL household"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": "You are a woman"
+          },
+          {
+            "field": "marital_status",
+            "op": "eq",
+            "value": "widowed",
+            "label": "You are a widow"
+          },
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              40,
+              79
+            ],
+            "label": "You are between 40 and 79 years"
+          },
+          {
+            "field": "bpl",
+            "op": "is_true",
+            "label": "Your family is Below Poverty Line"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "death_certificate",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://nsap.nic.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/ignwps",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "pension",
+        "widow",
+        "nsap"
+      ]
+    },
+    {
+      "id": "igndps",
+      "type": "scheme",
+      "name": "Indira Gandhi National Disability Pension Scheme (NSAP)",
+      "name_hi": "इंदिरा गांधी राष्ट्रीय दिव्यांग पेंशन योजना",
+      "category": "disability",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Rural Development (NSAP)",
+      "summary": "Monthly pension for persons with severe disability from BPL households.",
+      "benefits": "Central share ₹300/month (₹500/month at 80+); states add their own top-up.",
+      "eligibility_text": [
+        "Age 18 to 79 years",
+        "Severe or multiple disability of 80% or more",
+        "Belongs to a BPL household"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "disability",
+            "op": "is_true",
+            "label": "You have a disability"
+          },
+          {
+            "field": "disability_percent",
+            "op": "gte",
+            "value": 80,
+            "label": "Disability is 80% or more"
+          },
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              18,
+              79
+            ],
+            "label": "You are between 18 and 79 years"
+          },
+          {
+            "field": "bpl",
+            "op": "is_true",
+            "label": "Your family is Below Poverty Line"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "disability_certificate",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://nsap.nic.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/igndps",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "pension",
+        "disability",
+        "nsap"
+      ]
+    },
+    {
+      "id": "pmmvy",
+      "type": "scheme",
+      "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+      "name_hi": "प्रधानमंत्री मातृ वंदना योजना",
+      "category": "women",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Women & Child Development",
+      "summary": "Cash incentive for pregnant women and lactating mothers for better nutrition and rest.",
+      "benefits": "₹5,000 in two instalments for the first child; ₹6,000 for the second child if it is a girl (after birth). Paid via DBT.",
+      "eligibility_text": [
+        "Pregnant women and lactating mothers (first child; second child only if a girl)",
+        "From any one: SC/ST, family income below ₹8 lakh, PwD (40%+), BPL ration card, Ayushman Bharat, e-Shram, MGNREGA job card, KCC farmer, AWW/ASHA",
+        "Not employed with Central/State govt or PSU"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": "You are a woman"
+          },
+          {
+            "field": "marital_status",
+            "op": "in",
+            "value": [
+              "married",
+              "widowed",
+              "divorced"
+            ],
+            "label": "You are (or were) married"
+          },
+          {
+            "any": [
+              {
+                "field": "annual_income",
+                "op": "lt",
+                "value": 800000,
+                "label": "Family income below ₹8 lakh"
+              },
+              {
+                "field": "category",
+                "op": "in",
+                "value": [
+                  "SC",
+                  "ST"
+                ],
+                "label": "You belong to SC/ST"
+              },
+              {
+                "field": "bpl",
+                "op": "is_true",
+                "label": "You hold a BPL ration card"
+              },
+              {
+                "field": "disability",
+                "op": "is_true",
+                "label": "You are a person with disability"
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": false
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://pmmvy.wcd.gov.in/",
+      "source_url": "https://wcd.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "maternity",
+        "women",
+        "dbt"
+      ]
+    },
+    {
+      "id": "e-shram",
+      "type": "scheme",
+      "name": "e-Shram Card (National Database of Unorganised Workers)",
+      "name_hi": "ई-श्रम कार्ड",
+      "category": "employment",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Labour & Employment",
+      "summary": "Free registration and UAN card for unorganised workers to access social security schemes.",
+      "benefits": "Universal Account Number (e-Shram card), ₹2 lakh accidental insurance via PMSBY (first year), and a single window to welfare schemes like PM-SYM.",
+      "eligibility_text": [
+        "Unorganised / gig / platform worker aged 16–59",
+        "Not a member of EPFO or ESIC",
+        "Not an income-tax payer"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              16,
+              59
+            ],
+            "label": "You are between 16 and 59 years"
+          },
+          {
+            "field": "occupation",
+            "op": "in",
+            "value": [
+              "labourer",
+              "farmer",
+              "self_employed",
+              "homemaker",
+              "other"
+            ],
+            "label": "You work in the unorganised sector"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://register.eshram.gov.in/",
+      "source_url": "https://eshram.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "worker",
+        "registration",
+        "social-security"
+      ]
+    },
+    {
+      "id": "pm-sym",
+      "type": "scheme",
+      "name": "PM Shram Yogi Maan-dhan (PM-SYM)",
+      "name_hi": "प्रधानमंत्री श्रम योगी मान-धन",
+      "category": "pension",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Labour & Employment",
+      "summary": "Voluntary pension scheme giving ₹3,000 a month after 60 to unorganised workers; government matches your contribution.",
+      "benefits": "Assured pension of ₹3,000 per month after 60; monthly contribution ₹55–₹200 matched 50:50 by the Central Government.",
+      "eligibility_text": [
+        "Unorganised worker aged 18–40",
+        "Monthly income ₹15,000 or less",
+        "Not covered under EPF/ESIC/NPS; not an income-tax payer"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              18,
+              40
+            ],
+            "label": "You are between 18 and 40 years"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 180000,
+            "label": "Income up to ₹15,000 per month"
+          },
+          {
+            "field": "occupation",
+            "op": "in",
+            "value": [
+              "labourer",
+              "farmer",
+              "self_employed",
+              "homemaker",
+              "other"
+            ],
+            "label": "You work in the unorganised sector"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://maandhan.in/",
+      "source_url": "https://maandhan.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "pension",
+        "worker"
+      ]
+    },
+    {
+      "id": "pmkvy",
+      "type": "scheme",
+      "name": "Pradhan Mantri Kaushal Vikas Yojana 4.0 (PMKVY)",
+      "name_hi": "प्रधानमंत्री कौशल विकास योजना",
+      "category": "employment",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Skill Development & Entrepreneurship",
+      "summary": "Free, industry-recognised short-term skill training and certification for youth.",
+      "benefits": "Free short-term training (STT), Recognition of Prior Learning (RPL) and certification through Skill India Digital; placement support.",
+      "eligibility_text": [
+        "Indian national aged 15–59 years",
+        "School/college dropouts, unemployed youth, or workers seeking certification"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              15,
+              59
+            ],
+            "label": "You are between 15 and 59 years"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": false
+        },
+        {
+          "type": "marksheet",
+          "required": false
+        }
+      ],
+      "apply_url": "https://www.skillindiadigital.gov.in/",
+      "source_url": "https://www.pmkvyofficial.org/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "skill",
+        "training",
+        "youth"
+      ]
+    },
+    {
+      "id": "mgnrega",
+      "type": "scheme",
+      "name": "Mahatma Gandhi NREGA (Job Card)",
+      "name_hi": "महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी योजना",
+      "category": "employment",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Rural Development",
+      "summary": "Legal guarantee of 100 days of paid unskilled work per rural household per year.",
+      "benefits": "Up to 100 days of wage employment per household per year at state-notified wage rates; work within 5 km; unemployment allowance if work not given in 15 days.",
+      "eligibility_text": [
+        "Adult member (18+) of a rural household willing to do unskilled manual work",
+        "Register with the Gram Panchayat to get a Job Card"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "area",
+            "op": "eq",
+            "value": "rural",
+            "label": "You live in a rural area"
+          },
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": "You are 18 or older"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://nrega.nic.in/",
+      "source_url": "https://nrega.dord.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "employment",
+        "rural",
+        "wage"
+      ]
+    },
+    {
+      "id": "kcc",
+      "type": "scheme",
+      "name": "Kisan Credit Card (KCC)",
+      "name_hi": "किसान क्रेडिट कार्ड",
+      "category": "agriculture",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Agriculture & Farmers Welfare / RBI / NABARD",
+      "summary": "Cheap, flexible crop and working-capital credit for farmers, animal husbandry and fisheries.",
+      "benefits": "Short-term credit at 7% interest with 3% prompt-repayment incentive (effective 4%) under the Modified Interest Subvention Scheme; collateral-free up to ₹2 lakh; RuPay card.",
+      "eligibility_text": [
+        "Farmers – owner cultivators, tenant farmers, oral lessees, sharecroppers, SHGs/JLGs",
+        "Also animal husbandry and fisheries farmers",
+        "Age 18–75 (co-borrower needed above 60)"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "occupation",
+            "op": "eq",
+            "value": "farmer",
+            "label": "You are a farmer / animal or fish farmer"
+          },
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              18,
+              75
+            ],
+            "label": "You are between 18 and 75 years"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "land_record",
+          "required": false
+        },
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://pmkisan.gov.in/",
+      "source_url": "https://agriwelfare.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "farmer",
+        "loan",
+        "credit"
+      ]
+    },
+    {
+      "id": "nsp-post-matric-sc",
+      "type": "scholarship",
+      "name": "Post-Matric Scholarship for SC Students",
+      "name_hi": "अनुसूचित जाति के छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Social Justice & Empowerment",
+      "summary": "Full compulsory fees plus academic allowance for SC students studying beyond class 10.",
+      "benefits": "Reimbursement of compulsory non-refundable fees and annual academic allowance of ₹2,500–₹13,500 depending on course group.",
+      "eligibility_text": [
+        "Scheduled Caste student studying in class 11 or above (post-matric/post-secondary)",
+        "Family income up to ₹2.5 lakh per year",
+        "Apply via NSP or your state scholarship portal"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "SC",
+            "label": "You belong to Scheduled Caste"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 250000,
+            "label": "Family income up to ₹2.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma",
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You study in class 11 or above"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pmsfss",
+      "deadline": "Usually Oct–Dec each academic year (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "sc",
+        "post-matric",
+        "nsp"
+      ]
+    },
+    {
+      "id": "nsp-pre-matric-sc",
+      "type": "scholarship",
+      "name": "Pre-Matric Scholarship for SC Students (Class 9–10)",
+      "name_hi": "अनुसूचित जाति के छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Social Justice & Empowerment",
+      "summary": "Annual scholarship for SC students studying in classes 9 and 10.",
+      "benefits": "₹3,500 per year for day scholars and ₹7,000 per year for hostellers (plus extra allowances for disabled students).",
+      "eligibility_text": [
+        "SC student in class 9 or 10",
+        "Family income up to ₹2.5 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "SC",
+            "label": "You belong to Scheduled Caste"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 250000,
+            "label": "Family income up to ₹2.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "eq",
+            "value": "class_9_10",
+            "label": "You study in class 9 or 10"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pre-sc",
+      "deadline": "Usually Oct–Dec (check NSP / state portal)",
+      "exam_spec_id": null,
+      "tags": [
+        "sc",
+        "pre-matric",
+        "nsp"
+      ]
+    },
+    {
+      "id": "nsp-post-matric-st",
+      "type": "scholarship",
+      "name": "Post-Matric Scholarship for ST Students",
+      "name_hi": "अनुसूचित जनजाति के छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Tribal Affairs",
+      "summary": "Fees and maintenance allowance for ST students studying beyond class 10.",
+      "benefits": "Reimbursement of compulsory fees and monthly maintenance allowance depending on course group and hostel/day scholar status.",
+      "eligibility_text": [
+        "Scheduled Tribe student in class 11 or above",
+        "Family income up to ₹2.5 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "ST",
+            "label": "You belong to Scheduled Tribe"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 250000,
+            "label": "Family income up to ₹2.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma",
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You study in class 11 or above"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/post-st",
+      "deadline": "Usually Oct–Dec (check NSP / state portal)",
+      "exam_spec_id": null,
+      "tags": [
+        "st",
+        "post-matric",
+        "nsp"
+      ]
+    },
+    {
+      "id": "nsp-pre-matric-st",
+      "type": "scholarship",
+      "name": "Pre-Matric Scholarship for ST Students (Class 9–10)",
+      "name_hi": "अनुसूचित जनजाति के छात्रों के लिए प्री-मैट्रिक छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Tribal Affairs",
+      "summary": "Annual scholarship for ST students in classes 9 and 10.",
+      "benefits": "₹225/month for day scholars and ₹525/month for hostellers for 10 months, plus books & ad-hoc grant.",
+      "eligibility_text": [
+        "ST student in class 9 or 10",
+        "Family income up to ₹2.5 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "ST",
+            "label": "You belong to Scheduled Tribe"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 250000,
+            "label": "Family income up to ₹2.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "eq",
+            "value": "class_9_10",
+            "label": "You study in class 9 or 10"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://tribal.nic.in/Scholarship.aspx",
+      "deadline": "Usually Oct–Dec (check NSP / state portal)",
+      "exam_spec_id": null,
+      "tags": [
+        "st",
+        "pre-matric",
+        "nsp"
+      ]
+    },
+    {
+      "id": "pm-yasasvi-post-matric-obc",
+      "type": "scholarship",
+      "name": "PM YASASVI Post-Matric Scholarship for OBC/EBC/DNT",
+      "name_hi": "पीएम यशस्वी पोस्ट-मैट्रिक छात्रवृत्ति (ओबीसी/ईबीसी/डीएनटी)",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Social Justice & Empowerment",
+      "summary": "Post-matric scholarship for OBC, Economically Backward and De-notified Tribe students.",
+      "benefits": "Reimbursement of compulsory fees and academic allowance as per course group (rates notified by the state).",
+      "eligibility_text": [
+        "OBC, EBC (economically backward general) or DNT student in class 11 or above",
+        "Family income up to ₹2.5 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "category",
+            "op": "in",
+            "value": [
+              "OBC",
+              "EWS"
+            ],
+            "label": "You are OBC / EBC / DNT"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 250000,
+            "label": "Family income up to ₹2.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma",
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You study in class 11 or above"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts",
+      "deadline": "Usually Oct–Dec (check NSP / state portal)",
+      "exam_spec_id": null,
+      "tags": [
+        "obc",
+        "ebc",
+        "dnt",
+        "post-matric"
+      ]
+    },
+    {
+      "id": "nsp-post-matric-minority",
+      "type": "scholarship",
+      "name": "Post-Matric Scholarship for Minorities",
+      "name_hi": "अल्पसंख्यकों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Minority Affairs",
+      "summary": "Scholarship for students from notified minority communities studying in class 11 to PhD.",
+      "benefits": "Admission + tuition fee (up to ₹7,000–₹10,000/yr) and maintenance allowance (₹230–₹1,200/month) depending on course.",
+      "eligibility_text": [
+        "Student from a notified minority (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)",
+        "At least 50% marks in the previous final exam",
+        "Family income up to ₹2 lakh per year",
+        "30% of scholarships earmarked for girls"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "minority",
+            "op": "is_true",
+            "label": "You belong to a notified minority community"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 200000,
+            "label": "Family income up to ₹2 lakh"
+          },
+          {
+            "field": "last_exam_percent",
+            "op": "gte",
+            "value": 50,
+            "label": "At least 50% in your last exam"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma",
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You study in class 11 or above"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "photo",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.minorityaffairs.gov.in/",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "minority",
+        "post-matric",
+        "nsp"
+      ]
+    },
+    {
+      "id": "nsp-pre-matric-minority",
+      "type": "scholarship",
+      "name": "Pre-Matric Scholarship for Minorities (Class 9–10)",
+      "name_hi": "अल्पसंख्यकों के लिए प्री-मैट्रिक छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Minority Affairs",
+      "summary": "Scholarship for minority community students in classes 9 and 10.",
+      "benefits": "Admission/tuition fee and maintenance allowance as per scheme norms (up to ₹10,000/yr for hostellers).",
+      "eligibility_text": [
+        "Minority community student in class 9 or 10",
+        "At least 50% marks in previous exam",
+        "Family income up to ₹1 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "minority",
+            "op": "is_true",
+            "label": "You belong to a notified minority community"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 100000,
+            "label": "Family income up to ₹1 lakh"
+          },
+          {
+            "field": "last_exam_percent",
+            "op": "gte",
+            "value": 50,
+            "label": "At least 50% in your last exam"
+          },
+          {
+            "field": "education_level",
+            "op": "eq",
+            "value": "class_9_10",
+            "label": "You study in class 9 or 10"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.minorityaffairs.gov.in/",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "minority",
+        "pre-matric",
+        "nsp"
+      ]
+    },
+    {
+      "id": "csss-college",
+      "type": "scholarship",
+      "name": "Central Sector Scheme of Scholarship for College & University Students (PM-USP CSSS)",
+      "name_hi": "कॉलेज और विश्वविद्यालय छात्रों के लिए केंद्रीय क्षेत्र छात्रवृत्ति योजना",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Education (Department of Higher Education)",
+      "summary": "Merit scholarship for top class-12 scorers from low/middle-income families pursuing regular UG/PG courses.",
+      "benefits": "₹12,000 per year for the first 3 years of graduation and ₹20,000 per year for PG (and 4th/5th year of professional courses).",
+      "eligibility_text": [
+        "Above the 80th percentile of successful candidates in Class 12 of your board",
+        "Pursuing a regular UG/PG course (not correspondence/diploma)",
+        "Family income up to ₹4.5 lakh per year",
+        "Not availing any other scholarship"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 450000,
+            "label": "Family income up to ₹4.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "ug",
+              "pg"
+            ],
+            "label": "You study in a UG or PG course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/csss-cus",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "merit",
+        "college",
+        "nsp"
+      ]
+    },
+    {
+      "id": "aicte-pragati",
+      "type": "scholarship",
+      "name": "AICTE Pragati Scholarship for Girl Students",
+      "name_hi": "एआईसीटीई प्रगति छात्रवृत्ति (छात्राओं के लिए)",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Education (AICTE)",
+      "summary": "₹50,000 a year for girls admitted to AICTE-approved technical degree or diploma courses.",
+      "benefits": "₹50,000 per year for every year of study (up to 4 years degree / 3 years diploma).",
+      "eligibility_text": [
+        "Girl student admitted to 1st year (or 2nd year via lateral entry) of an AICTE-approved degree/diploma",
+        "Maximum two girls per family",
+        "Family income up to ₹8 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": "You are a girl student"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 800000,
+            "label": "Family income up to ₹8 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "diploma",
+              "ug"
+            ],
+            "label": "You study in a technical diploma/degree course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "girls",
+        "technical",
+        "aicte"
+      ]
+    },
+    {
+      "id": "aicte-saksham",
+      "type": "scholarship",
+      "name": "AICTE Saksham Scholarship for Specially-Abled Students",
+      "name_hi": "एआईसीटीई सक्षम छात्रवृत्ति (दिव्यांग छात्रों के लिए)",
+      "category": "disability",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Education (AICTE)",
+      "summary": "₹50,000 a year for students with disability in AICTE-approved technical courses.",
+      "benefits": "₹50,000 per year for every year of study.",
+      "eligibility_text": [
+        "Disability of 40% or more",
+        "Admitted to 1st year (or 2nd year lateral) of an AICTE-approved degree/diploma",
+        "Family income up to ₹8 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "disability",
+            "op": "is_true",
+            "label": "You are a person with disability"
+          },
+          {
+            "field": "disability_percent",
+            "op": "gte",
+            "value": 40,
+            "label": "Disability is 40% or more"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 800000,
+            "label": "Family income up to ₹8 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "diploma",
+              "ug"
+            ],
+            "label": "You study in a technical diploma/degree course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "disability_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.aicte-india.org/schemes/students-development-schemes",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "disability",
+        "technical",
+        "aicte"
+      ]
+    },
+    {
+      "id": "post-matric-pwd",
+      "type": "scholarship",
+      "name": "Post-Matric Scholarship for Students with Disabilities",
+      "name_hi": "दिव्यांग छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+      "category": "disability",
+      "level": "central",
+      "state": null,
+      "ministry": "Department of Empowerment of Persons with Disabilities",
+      "summary": "Fees and maintenance allowance for students with 40%+ disability studying in class 11 to PhD.",
+      "benefits": "Maintenance allowance (₹500–₹1,600/month), disability allowances and fee reimbursement up to ₹1.5 lakh per year.",
+      "eligibility_text": [
+        "Disability of 40% or more",
+        "Studying in class 11 to PhD",
+        "Family income up to ₹2.5 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "disability",
+            "op": "is_true",
+            "label": "You are a person with disability"
+          },
+          {
+            "field": "disability_percent",
+            "op": "gte",
+            "value": 40,
+            "label": "Disability is 40% or more"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 250000,
+            "label": "Family income up to ₹2.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma",
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You study in class 11 or above"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "disability_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://depwd.gov.in/",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "disability",
+        "post-matric",
+        "nsp"
+      ]
+    },
+    {
+      "id": "pmss-capf",
+      "type": "scholarship",
+      "name": "PM Scholarship Scheme for Wards of CAPF & Assam Rifles",
+      "name_hi": "केंद्रीय सशस्त्र पुलिस बल व असम राइफल्स के आश्रितों हेतु प्रधानमंत्री छात्रवृत्ति योजना",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Home Affairs",
+      "summary": "Monthly scholarship for children/widows of CAPF and Assam Rifles personnel in professional degree courses.",
+      "benefits": "₹3,000 per month for girls and ₹2,500 per month for boys for the duration of the course (1–5 years).",
+      "eligibility_text": [
+        "Dependent ward or widow of serving/ex/deceased CAPF or Assam Rifles personnel",
+        "Minimum 60% in Class 12 / diploma / graduation (qualifying exam)",
+        "First year of a professional/technical degree (B.E., MBBS, BBA, BCA, B.Pharma, etc.)"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "last_exam_percent",
+            "op": "gte",
+            "value": 60,
+            "label": "At least 60% in your qualifying exam"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "ug",
+              "pg"
+            ],
+            "label": "You are in a professional degree course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "service_certificate",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pmsswcapfar",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "capf",
+        "defence-wards",
+        "nsp"
+      ]
+    },
+    {
+      "id": "nmmss",
+      "type": "scholarship",
+      "name": "National Means-cum-Merit Scholarship (NMMSS)",
+      "name_hi": "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Education (Department of School Education & Literacy)",
+      "summary": "₹12,000 a year for meritorious class 9–12 students of government schools selected via a state exam in class 8.",
+      "benefits": "₹12,000 per year (₹1,000/month) from class 9 to class 12.",
+      "eligibility_text": [
+        "Student of a government / government-aided / local body school",
+        "Clear the state-level NMMS selection test in class 8",
+        "At least 55% in class 7 (50% for SC/ST)",
+        "Family income up to ₹3.5 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 350000,
+            "label": "Family income up to ₹3.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_1_8",
+              "class_9_10",
+              "class_11_12"
+            ],
+            "label": "You study in class 8 to 12"
+          },
+          {
+            "any": [
+              {
+                "field": "last_exam_percent",
+                "op": "gte",
+                "value": 55,
+                "label": "At least 55% in your last exam"
+              },
+              {
+                "all": [
+                  {
+                    "field": "category",
+                    "op": "in",
+                    "value": [
+                      "SC",
+                      "ST"
+                    ],
+                    "label": "You belong to SC/ST"
+                  },
+                  {
+                    "field": "last_exam_percent",
+                    "op": "gte",
+                    "value": 50,
+                    "label": "At least 50% in your last exam (SC/ST)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://dsel.education.gov.in/",
+      "deadline": "Selection test notified by state SCERT; NSP renewal usually Oct–Dec",
+      "exam_spec_id": null,
+      "tags": [
+        "merit",
+        "school",
+        "nsp"
+      ]
+    },
+    {
+      "id": "ishan-uday",
+      "type": "scholarship",
+      "name": "Ishan Uday Special Scholarship for North-East Region",
+      "name_hi": "ईशान उदय पूर्वोत्तर क्षेत्र विशेष छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Education (UGC)",
+      "summary": "Monthly scholarship for students from the North-East domiciled in NER pursuing undergraduate studies.",
+      "benefits": "₹7,800 per month for general degree courses; ₹8,000 per month for technical/medical/professional courses.",
+      "eligibility_text": [
+        "Domicile of a North-Eastern state (AR, AS, MN, ML, MZ, NL, SK, TR)",
+        "Passed class 12 and admitted to a regular UG course",
+        "Family income up to ₹4.5 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "in",
+            "value": [
+              "AR",
+              "AS",
+              "MN",
+              "ML",
+              "MZ",
+              "NL",
+              "SK",
+              "TR"
+            ],
+            "label": "You are from a North-Eastern state"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 450000,
+            "label": "Family income up to ₹4.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "eq",
+            "value": "ug",
+            "label": "You study in a UG course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "domicile_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://www.ugc.gov.in/ugc_schemes/",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "north-east",
+        "ugc",
+        "nsp"
+      ]
+    },
+    {
+      "id": "top-class-sc",
+      "type": "scholarship",
+      "name": "Top Class Education Scholarship for SC Students",
+      "name_hi": "अनुसूचित जाति छात्रों के लिए उच्च स्तरीय शिक्षा छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Social Justice & Empowerment",
+      "summary": "Full tuition and living expenses for SC students admitted to notified top institutions (IITs, IIMs, AIIMS, NITs, NLUs, etc.).",
+      "benefits": "Full tuition fee (up to ₹2 lakh/yr in private institutions), ₹86,000 first-year living expenses (₹41,000 later years), books and computer allowance.",
+      "eligibility_text": [
+        "SC student admitted to a notified institution of excellence",
+        "Family income up to ₹8 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "SC",
+            "label": "You belong to Scheduled Caste"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 800000,
+            "label": "Family income up to ₹8 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "ug",
+              "pg"
+            ],
+            "label": "You study in a UG/PG course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://scholarships.gov.in/",
+      "source_url": "https://socialjustice.gov.in/schemes",
+      "deadline": "Usually Oct–Dec (check NSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "sc",
+        "top-class",
+        "nsp"
+      ]
+    },
+    {
+      "id": "top-class-st",
+      "type": "scholarship",
+      "name": "Top Class Education Scholarship for ST Students",
+      "name_hi": "अनुसूचित जनजाति छात्रों के लिए उच्च स्तरीय शिक्षा छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Tribal Affairs",
+      "summary": "Full fees and allowances for ST students in notified premier institutions.",
+      "benefits": "Full tuition fee (capped at ₹2 lakh/yr for private institutes), ₹3,000/month living expenses, books & stationery and one-time computer support.",
+      "eligibility_text": [
+        "ST student admitted to a notified top-class institution",
+        "Family income up to ₹6 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "ST",
+            "label": "You belong to Scheduled Tribe"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 600000,
+            "label": "Family income up to ₹6 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "ug",
+              "pg"
+            ],
+            "label": "You study in a UG/PG course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://tribal.nic.in/Scholarship.aspx",
+      "source_url": "https://tribal.nic.in/Scholarship.aspx",
+      "deadline": "Usually Oct–Dec (check NSP / NOSP)",
+      "exam_spec_id": null,
+      "tags": [
+        "st",
+        "top-class"
+      ]
+    },
+    {
+      "id": "inspire-she",
+      "type": "scholarship",
+      "name": "INSPIRE Scholarship for Higher Education (SHE)",
+      "name_hi": "इंस्पायर उच्च शिक्षा छात्रवृत्ति",
+      "category": "education",
+      "level": "central",
+      "state": null,
+      "ministry": "Ministry of Science & Technology (DST)",
+      "summary": "₹80,000 a year for top performers pursuing natural & basic sciences at BSc/BS/Integrated MSc level.",
+      "benefits": "₹80,000 per year (₹60,000 scholarship + ₹20,000 summer research mentorship) for up to 5 years.",
+      "eligibility_text": [
+        "Top 1% in Class 12 board, or JEE Advanced rank within 10,000 / NEET rank within 10,000, or KVPY/NTSE/Olympiad awardee",
+        "Age 17–22 years",
+        "Pursuing BSc/BS/Int. MSc in natural or basic sciences"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              17,
+              22
+            ],
+            "label": "You are between 17 and 22 years"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "ug",
+              "pg"
+            ],
+            "label": "You study in a science UG / integrated course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://online-inspire.gov.in/",
+      "source_url": "https://online-inspire.gov.in/",
+      "deadline": "Usually Oct–Dec (check portal)",
+      "exam_spec_id": null,
+      "tags": [
+        "science",
+        "merit",
+        "dst"
+      ]
+    },
+    {
+      "id": "tn-pudhumai-penn",
+      "type": "scholarship",
+      "name": "Pudhumai Penn (Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme)",
+      "name_hi": "पुदुमै पेण्ण योजना (तमिलनाडु)",
+      "category": "education",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Department of Social Welfare & Women Empowerment, Govt. of Tamil Nadu",
+      "summary": "₹1,000 a month for girls from government schools who join higher education in Tamil Nadu.",
+      "benefits": "₹1,000 per month directly to the student's bank account until completion of UG/diploma/ITI course.",
+      "eligibility_text": [
+        "Girl student who studied class 6 to 12 in a Tamil Nadu government (or govt-aided Tamil-medium) school",
+        "Enrolled in a recognised UG degree, diploma, ITI or paramedical course",
+        "No income limit; can be availed along with other scholarships"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "eq",
+            "value": "TN",
+            "label": "You live in Tamil Nadu"
+          },
+          {
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": "You are a girl student"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "diploma",
+              "ug"
+            ],
+            "label": "You are in a degree / diploma / ITI course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://umis.tn.gov.in/",
+      "source_url": "https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme",
+      "deadline": "Through your college nodal officer during the academic year",
+      "exam_spec_id": null,
+      "tags": [
+        "tamil-nadu",
+        "girls",
+        "higher-education"
+      ]
+    },
+    {
+      "id": "tn-tamil-pudhalvan",
+      "type": "scholarship",
+      "name": "Tamizh Pudhalvan Scheme",
+      "name_hi": "तमिऴ पुदल्वन योजना (तमिलनाडु)",
+      "category": "education",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Department of Social Welfare & Women Empowerment, Govt. of Tamil Nadu",
+      "summary": "₹1,000 a month for boys from government schools who join higher education in Tamil Nadu.",
+      "benefits": "₹1,000 per month to the student's bank account for the duration of UG/diploma/ITI course.",
+      "eligibility_text": [
+        "Boy who studied class 6 to 12 in a Tamil Nadu government school",
+        "Enrolled in a recognised UG degree, diploma, ITI or professional course"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "eq",
+            "value": "TN",
+            "label": "You live in Tamil Nadu"
+          },
+          {
+            "field": "gender",
+            "op": "eq",
+            "value": "male",
+            "label": "You are a male student"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "diploma",
+              "ug"
+            ],
+            "label": "You are in a degree / diploma / ITI course"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://umis.tn.gov.in/",
+      "source_url": "https://dte.tn.gov.in/tamil-pudhalvan",
+      "deadline": "Through your college nodal officer during the academic year",
+      "exam_spec_id": null,
+      "tags": [
+        "tamil-nadu",
+        "boys",
+        "higher-education"
+      ]
+    },
+    {
+      "id": "tn-kmut",
+      "type": "scheme",
+      "name": "Kalaignar Magalir Urimai Thogai",
+      "name_hi": "कलैञर मगलिर उरिमै तोगै (तमिलनाडु)",
+      "category": "women",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Department of Revenue & Disaster Management, Govt. of Tamil Nadu",
+      "summary": "₹1,000 per month entitlement for women heads of family in Tamil Nadu.",
+      "benefits": "₹1,000 per month credited to the woman head of family's bank account.",
+      "eligibility_text": [
+        "Woman (or transgender person) head of family named in the ration card, aged 21 or above",
+        "Family income below ₹2.5 lakh per year",
+        "Land up to 5 acres wet or 10 acres dry; household electricity use below 3,600 units/year",
+        "Excluded: income-tax payers, government employees/pensioners, elected representatives, four-wheeler owners"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "eq",
+            "value": "TN",
+            "label": "You live in Tamil Nadu"
+          },
+          {
+            "field": "gender",
+            "op": "in",
+            "value": [
+              "female",
+              "transgender"
+            ],
+            "label": "You are a woman / transgender person"
+          },
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 21,
+            "label": "You are 21 or older"
+          },
+          {
+            "field": "annual_income",
+            "op": "lt",
+            "value": 250000,
+            "label": "Family income below ₹2.5 lakh"
+          },
+          {
+            "field": "land_acres",
+            "op": "lte",
+            "value": 10,
+            "label": "Land up to 10 acres (dry) / 5 acres (wet)"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://kmut.tn.gov.in/",
+      "source_url": "https://kmut.tn.gov.in/",
+      "deadline": "Applications via special camps at ration shops when announced",
+      "exam_spec_id": null,
+      "tags": [
+        "tamil-nadu",
+        "women",
+        "dbt"
+      ]
+    },
+    {
+      "id": "tn-cmchis",
+      "type": "scheme",
+      "name": "Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS)",
+      "name_hi": "मुख्यमंत्री व्यापक स्वास्थ्य बीमा योजना (तमिलनाडु)",
+      "category": "health",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Health & Family Welfare Department, Govt. of Tamil Nadu",
+      "summary": "Cashless treatment up to ₹5 lakh per family per year in empanelled hospitals in Tamil Nadu.",
+      "benefits": "Cashless cover up to ₹5 lakh per family per year for 1,000+ procedures, diagnostics and follow-up; integrated with AB PM-JAY.",
+      "eligibility_text": [
+        "Resident of Tamil Nadu",
+        "Family annual income up to ₹1.2 lakh (income certificate from VAO/Tahsildar)",
+        "Name in the family ration card"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "eq",
+            "value": "TN",
+            "label": "You live in Tamil Nadu"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 120000,
+            "label": "Family income up to ₹1.2 lakh"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        }
+      ],
+      "apply_url": "https://www.cmchistn.com/",
+      "source_url": "https://www.cmchistn.com/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "tamil-nadu",
+        "health",
+        "insurance"
+      ]
+    },
+    {
+      "id": "tn-first-graduate",
+      "type": "scholarship",
+      "name": "First Graduate Tuition Fee Concession (Tamil Nadu)",
+      "name_hi": "प्रथम स्नातक शिक्षण शुल्क रियायत (तमिलनाडु)",
+      "category": "education",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Higher Education Department, Govt. of Tamil Nadu",
+      "summary": "Tuition fee waiver for the first graduate in a family admitted to professional courses via government counselling.",
+      "benefits": "Full tuition fee waiver for professional courses (engineering, medicine, agriculture, law, etc.) through single-window counselling.",
+      "eligibility_text": [
+        "Resident of Tamil Nadu",
+        "No one in the family (parents, siblings) is a graduate",
+        "Admitted through TN government single-window counselling (e.g. TNEA) to a professional degree",
+        "First Graduate Certificate from the Tahsildar"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "eq",
+            "value": "TN",
+            "label": "You live in Tamil Nadu"
+          },
+          {
+            "field": "education_level",
+            "op": "eq",
+            "value": "ug",
+            "label": "You are pursuing an undergraduate degree"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "first_graduate_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "domicile_certificate",
+          "required": false
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        }
+      ],
+      "apply_url": "https://www.tneaonline.org/",
+      "source_url": "https://www.tneaonline.org/",
+      "deadline": "At the time of counselling / admission",
+      "exam_spec_id": null,
+      "tags": [
+        "tamil-nadu",
+        "first-graduate",
+        "fee-waiver"
+      ]
+    },
+    {
+      "id": "tn-post-matric-bc-mbc",
+      "type": "scholarship",
+      "name": "TN Post-Matric Scholarship for BC / MBC / DNC Students",
+      "name_hi": "पिछड़ा / अति पिछड़ा वर्ग पोस्ट-मैट्रिक छात्रवृत्ति (तमिलनाडु)",
+      "category": "education",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Backward Classes, Most Backward Classes & Minorities Welfare Department, Govt. of Tamil Nadu",
+      "summary": "Fees and maintenance allowance for BC, MBC and DNC students studying beyond class 10 in Tamil Nadu.",
+      "benefits": "Reimbursement of tuition/special/exam fees and maintenance allowance as per course group.",
+      "eligibility_text": [
+        "Belongs to BC / MBC / DNC community (state list)",
+        "Studying in class 11 to PhD in Tamil Nadu",
+        "Family income up to ₹2.5 lakh per year"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "eq",
+            "value": "TN",
+            "label": "You live in Tamil Nadu"
+          },
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "OBC",
+            "label": "You belong to BC / MBC / DNC (Backward Class)"
+          },
+          {
+            "field": "annual_income",
+            "op": "lte",
+            "value": 250000,
+            "label": "Family income up to ₹2.5 lakh"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma",
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You study in class 11 or above"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": true
+        },
+        {
+          "type": "income_certificate",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "fee_receipt",
+          "required": true
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        }
+      ],
+      "apply_url": "https://umis.tn.gov.in/",
+      "source_url": "https://www.bcmbcmw.tn.gov.in/welfschemes.htm",
+      "deadline": "Through your institution during the academic year",
+      "exam_spec_id": null,
+      "tags": [
+        "tamil-nadu",
+        "bc",
+        "mbc",
+        "post-matric"
+      ]
+    },
+    {
+      "id": "tn-naan-mudhalvan",
+      "type": "scheme",
+      "name": "Naan Mudhalvan",
+      "name_hi": "नान मुदल्वन (तमिलनाडु)",
+      "category": "employment",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Tamil Nadu Skill Development Corporation",
+      "summary": "Free industry-aligned skill courses, career guidance and placement drives for students and youth in Tamil Nadu.",
+      "benefits": "Free certified courses (coding, AI, communication, core engineering), mentoring, competitive-exam coaching support and placement drives.",
+      "eligibility_text": [
+        "College students (arts & science, engineering, polytechnic, ITI) in Tamil Nadu",
+        "Unemployed youth can join skill and job portals"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "eq",
+            "value": "TN",
+            "label": "You live in Tamil Nadu"
+          },
+          {
+            "any": [
+              {
+                "field": "education_level",
+                "op": "in",
+                "value": [
+                  "diploma",
+                  "ug",
+                  "pg",
+                  "phd"
+                ],
+                "label": "You are in / completed college or diploma"
+              },
+              {
+                "field": "age",
+                "op": "between",
+                "value": [
+                  18,
+                  35
+                ],
+                "label": "You are between 18 and 35 years"
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": false
+        },
+        {
+          "type": "bonafide_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://www.naanmudhalvan.tn.gov.in/",
+      "source_url": "https://www.naanmudhalvan.tn.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "tamil-nadu",
+        "skill",
+        "placement"
+      ]
+    },
+    {
+      "id": "tn-muthulakshmi-maternity",
+      "type": "scheme",
+      "name": "Dr. Muthulakshmi Reddy Maternity Benefit Scheme",
+      "name_hi": "डॉ. मुत्तुलक्ष्मी रेड्डी मातृत्व लाभ योजना (तमिलनाडु)",
+      "category": "women",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Health & Family Welfare Department, Govt. of Tamil Nadu",
+      "summary": "₹18,000 cash and nutrition kits for poor pregnant women in Tamil Nadu for the first two deliveries.",
+      "benefits": "₹14,000 in cash instalments plus two nutrition kits worth ₹4,000 (total ₹18,000) per delivery, for up to two deliveries.",
+      "eligibility_text": [
+        "Pregnant woman resident of Tamil Nadu, aged 19 or above",
+        "Registered with the VHN / PHC (PICME number) before 12 weeks",
+        "Applicable for the first two deliveries; economically weaker families"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "state",
+            "op": "eq",
+            "value": "TN",
+            "label": "You live in Tamil Nadu"
+          },
+          {
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": "You are a woman"
+          },
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 19,
+            "label": "You are 19 or older"
+          },
+          {
+            "field": "marital_status",
+            "op": "in",
+            "value": [
+              "married",
+              "widowed",
+              "divorced"
+            ],
+            "label": "You are (or were) married"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "bank_passbook",
+          "required": true
+        },
+        {
+          "type": "ration_card",
+          "required": false
+        }
+      ],
+      "apply_url": "https://picme.tn.gov.in/",
+      "source_url": "https://tnhealth.tn.gov.in/",
+      "deadline": "Open all year",
+      "exam_spec_id": null,
+      "tags": [
+        "tamil-nadu",
+        "maternity",
+        "women"
+      ]
+    },
+    {
+      "id": "jee-main",
+      "type": "exam",
+      "name": "JEE Main",
+      "name_hi": "जेईई मेन",
+      "category": "exam",
+      "level": "central",
+      "state": null,
+      "ministry": "National Testing Agency (Ministry of Education)",
+      "summary": "National entrance exam for B.E./B.Tech/B.Arch at NITs, IIITs, CFTIs and qualifier for JEE Advanced (IITs).",
+      "benefits": "Admission to NITs, IIITs, GFTIs and many state colleges; top ~2.5 lakh qualify for JEE Advanced.",
+      "eligibility_text": [
+        "Passed or appearing in Class 12 / equivalent with Physics & Mathematics",
+        "No age limit; can appear within 3 consecutive years of passing Class 12",
+        "For NIT admission: 75% in Class 12 (65% SC/ST) or top 20 percentile of the board"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma"
+            ],
+            "label": "You are in / passed Class 12"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "disability_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://jeemain.nta.nic.in/",
+      "source_url": "https://jeemain.nta.nic.in/",
+      "deadline": "Session 1 registration usually Oct–Nov; Session 2 in Feb",
+      "exam_spec_id": "jee-main",
+      "tags": [
+        "engineering",
+        "nta",
+        "entrance"
+      ]
+    },
+    {
+      "id": "neet-ug",
+      "type": "exam",
+      "name": "NEET (UG)",
+      "name_hi": "नीट (यूजी)",
+      "category": "exam",
+      "level": "central",
+      "state": null,
+      "ministry": "National Testing Agency (Ministry of Education)",
+      "summary": "Single national entrance test for MBBS, BDS, AYUSH, BSc Nursing and veterinary courses.",
+      "benefits": "Admission to MBBS/BDS/BAMS/BHMS/BSMS/BUMS and other medical courses across India.",
+      "eligibility_text": [
+        "Minimum age 17 years as on 31 December of the admission year; no upper age limit",
+        "Passed / appearing Class 12 with Physics, Chemistry, Biology/Biotechnology & English",
+        "Minimum 50% in PCB (40% SC/ST/OBC, 45% PwBD-General)"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 17,
+            "label": "You are at least 17 years old"
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "ug"
+            ],
+            "label": "You are in / passed Class 12"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "disability_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://neet.nta.nic.in/",
+      "source_url": "https://neet.nta.nic.in/",
+      "deadline": "Registration usually Feb–Mar; exam in May",
+      "exam_spec_id": "neet-ug",
+      "tags": [
+        "medical",
+        "nta",
+        "entrance"
+      ]
+    },
+    {
+      "id": "cuet-ug",
+      "type": "exam",
+      "name": "CUET (UG)",
+      "name_hi": "सीयूईटी (यूजी)",
+      "category": "exam",
+      "level": "central",
+      "state": null,
+      "ministry": "National Testing Agency (Ministry of Education)",
+      "summary": "Common University Entrance Test for UG admissions to central, state and participating universities.",
+      "benefits": "Admission to UG programmes in central universities (DU, BHU, JNU, etc.) and 250+ participating universities.",
+      "eligibility_text": [
+        "Passed / appearing in Class 12 or equivalent",
+        "No age limit (university-specific criteria may apply)"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma"
+            ],
+            "label": "You are in / passed Class 12"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "disability_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://cuet.nta.nic.in/",
+      "source_url": "https://cuet.nta.nic.in/",
+      "deadline": "Registration usually Feb–Mar; exam in May–June",
+      "exam_spec_id": "cuet-ug",
+      "tags": [
+        "university",
+        "nta",
+        "entrance"
+      ]
+    },
+    {
+      "id": "clat-ug",
+      "type": "exam",
+      "name": "CLAT (UG)",
+      "name_hi": "क्लैट (यूजी)",
+      "category": "exam",
+      "level": "central",
+      "state": null,
+      "ministry": "Consortium of National Law Universities",
+      "summary": "Entrance exam for 5-year integrated LLB programmes at National Law Universities.",
+      "benefits": "Admission to 5-year BA/BBA/BSc LLB programmes at 24+ National Law Universities.",
+      "eligibility_text": [
+        "Passed / appearing Class 12 with at least 45% (40% for SC/ST)",
+        "No upper age limit"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_11_12",
+              "diploma"
+            ],
+            "label": "You are in / passed Class 12"
+          },
+          {
+            "any": [
+              {
+                "field": "last_exam_percent",
+                "op": "gte",
+                "value": 45,
+                "label": "At least 45% in Class 12"
+              },
+              {
+                "all": [
+                  {
+                    "field": "category",
+                    "op": "in",
+                    "value": [
+                      "SC",
+                      "ST"
+                    ],
+                    "label": "You belong to SC/ST"
+                  },
+                  {
+                    "field": "last_exam_percent",
+                    "op": "gte",
+                    "value": 40,
+                    "label": "At least 40% in Class 12 (SC/ST)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "disability_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://consortiumofnlus.ac.in/",
+      "source_url": "https://consortiumofnlus.ac.in/",
+      "deadline": "Registration usually Jul–Oct; exam in December",
+      "exam_spec_id": "clat-ug",
+      "tags": [
+        "law",
+        "nlu",
+        "entrance"
+      ]
+    },
+    {
+      "id": "nda",
+      "type": "exam",
+      "name": "NDA & NA Examination",
+      "name_hi": "राष्ट्रीय रक्षा अकादमी एवं नौसेना अकादमी परीक्षा",
+      "category": "exam",
+      "level": "central",
+      "state": null,
+      "ministry": "Union Public Service Commission",
+      "summary": "UPSC exam for entry to the Army, Navy and Air Force wings of the National Defence Academy and Indian Naval Academy.",
+      "benefits": "Free training at NDA/INA with stipend, followed by a commission as an officer in the armed forces.",
+      "eligibility_text": [
+        "Unmarried male or female candidates aged about 16.5 to 19.5 years (exact birth-date window in each notice)",
+        "Passed / appearing Class 12 (Physics & Maths required for Air Force, Navy and INA)",
+        "Physical and medical standards apply"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "between",
+            "value": [
+              16,
+              19
+            ],
+            "label": "You are between 16½ and 19½ years"
+          },
+          {
+            "field": "marital_status",
+            "op": "eq",
+            "value": "single",
+            "label": "You are unmarried"
+          },
+          {
+            "field": "education_level",
+            "op": "eq",
+            "value": "class_11_12",
+            "label": "You are in / passed Class 12"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        }
+      ],
+      "apply_url": "https://upsconline.nic.in/",
+      "source_url": "https://upsc.gov.in/examinations/active-exams",
+      "deadline": "Twice a year: NDA-I notice in Dec, NDA-II in May",
+      "exam_spec_id": "upsc",
+      "tags": [
+        "defence",
+        "upsc",
+        "entrance"
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "exam",
+      "name": "GATE",
+      "name_hi": "गेट (इंजीनियरिंग स्नातक अभिरुचि परीक्षा)",
+      "category": "exam",
+      "level": "central",
+      "state": null,
+      "ministry": "IISc & IITs (Ministry of Education)",
+      "summary": "Graduate Aptitude Test in Engineering for M.Tech/PhD admissions with scholarship and PSU recruitment.",
+      "benefits": "M.Tech/ME/MS/PhD admission with MoE scholarship (₹12,400/month); used by many PSUs for recruitment.",
+      "eligibility_text": [
+        "In 3rd year or higher of an undergraduate degree, or already graduated, in engineering/technology/architecture/science/commerce/arts",
+        "No age limit"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You are in / completed a UG degree"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "disability_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://goaps.iitg.ac.in/",
+      "source_url": "https://gate2026.iitg.ac.in/",
+      "deadline": "Registration usually Aug–Oct; exam in Feb",
+      "exam_spec_id": "gate",
+      "tags": [
+        "engineering",
+        "pg",
+        "psu"
+      ]
+    },
+    {
+      "id": "ssc-cgl",
+      "type": "exam",
+      "name": "SSC Combined Graduate Level (CGL)",
+      "name_hi": "एसएससी संयुक्त स्नातक स्तरीय परीक्षा",
+      "category": "exam",
+      "level": "central",
+      "state": null,
+      "ministry": "Staff Selection Commission",
+      "summary": "Recruitment to Group B and C posts in central ministries, departments and offices.",
+      "benefits": "Central government jobs such as Assistant Section Officer, Inspector (Income Tax/GST), Auditor, Accountant (Pay Level 4–8).",
+      "eligibility_text": [
+        "Bachelor's degree from a recognised university (final-year students eligible if they graduate by the cut-off date)",
+        "Age 18–32 years depending on post; relaxation OBC +3, SC/ST +5, PwBD +10 years"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": "You are 18 or older"
+          },
+          {
+            "any": [
+              {
+                "field": "age",
+                "op": "lte",
+                "value": 32,
+                "label": "Age up to 32 (General/EWS)"
+              },
+              {
+                "all": [
+                  {
+                    "field": "category",
+                    "op": "eq",
+                    "value": "OBC",
+                    "label": "You are OBC"
+                  },
+                  {
+                    "field": "age",
+                    "op": "lte",
+                    "value": 35,
+                    "label": "Age up to 35 (OBC relaxation)"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "category",
+                    "op": "in",
+                    "value": [
+                      "SC",
+                      "ST"
+                    ],
+                    "label": "You are SC/ST"
+                  },
+                  {
+                    "field": "age",
+                    "op": "lte",
+                    "value": 37,
+                    "label": "Age up to 37 (SC/ST relaxation)"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "disability",
+                    "op": "is_true",
+                    "label": "You are a person with benchmark disability"
+                  },
+                  {
+                    "field": "age",
+                    "op": "lte",
+                    "value": 42,
+                    "label": "Age up to 42 (PwBD relaxation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You are a graduate (or final-year UG)"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "disability_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://ssc.gov.in/",
+      "source_url": "https://ssc.gov.in/",
+      "deadline": "Notification usually Apr–Jun",
+      "exam_spec_id": "ssc",
+      "tags": [
+        "government-job",
+        "ssc",
+        "recruitment"
+      ]
+    },
+    {
+      "id": "upsc-cse",
+      "type": "exam",
+      "name": "UPSC Civil Services Examination",
+      "name_hi": "संघ लोक सेवा आयोग सिविल सेवा परीक्षा",
+      "category": "exam",
+      "level": "central",
+      "state": null,
+      "ministry": "Union Public Service Commission",
+      "summary": "Recruitment exam for IAS, IPS, IFS and other All-India and Central Services.",
+      "benefits": "Entry into IAS, IPS, IFS, IRS and 20+ Group A/B central services.",
+      "eligibility_text": [
+        "Graduate (final-year students may apply for Prelims)",
+        "Age 21–32 years (OBC up to 35, SC/ST up to 37, PwBD up to 42)",
+        "Attempts: General 6, OBC 9, SC/ST unlimited till age limit"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 21,
+            "label": "You are 21 or older"
+          },
+          {
+            "any": [
+              {
+                "field": "age",
+                "op": "lte",
+                "value": 32,
+                "label": "Age up to 32 (General/EWS)"
+              },
+              {
+                "all": [
+                  {
+                    "field": "category",
+                    "op": "eq",
+                    "value": "OBC",
+                    "label": "You are OBC"
+                  },
+                  {
+                    "field": "age",
+                    "op": "lte",
+                    "value": 35,
+                    "label": "Age up to 35 (OBC relaxation)"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "category",
+                    "op": "in",
+                    "value": [
+                      "SC",
+                      "ST"
+                    ],
+                    "label": "You are SC/ST"
+                  },
+                  {
+                    "field": "age",
+                    "op": "lte",
+                    "value": 37,
+                    "label": "Age up to 37 (SC/ST relaxation)"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "disability",
+                    "op": "is_true",
+                    "label": "You are a person with benchmark disability"
+                  },
+                  {
+                    "field": "age",
+                    "op": "lte",
+                    "value": 42,
+                    "label": "Age up to 42 (PwBD relaxation)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You are a graduate (or final-year UG)"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        },
+        {
+          "type": "disability_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://upsconline.nic.in/",
+      "source_url": "https://upsc.gov.in/examinations/active-exams",
+      "deadline": "Notification usually in Jan–Feb; Prelims in May–June",
+      "exam_spec_id": "upsc",
+      "tags": [
+        "government-job",
+        "upsc",
+        "ias"
+      ]
+    },
+    {
+      "id": "tnpsc-group-4",
+      "type": "exam",
+      "name": "TNPSC Group 4 (CCSE-IV)",
+      "name_hi": "टीएनपीएससी ग्रुप 4 परीक्षा",
+      "category": "exam",
+      "level": "state",
+      "state": "TN",
+      "ministry": "Tamil Nadu Public Service Commission",
+      "summary": "Recruitment to Village Administrative Officer, Junior Assistant, Typist and similar posts in Tamil Nadu government.",
+      "benefits": "Tamil Nadu government jobs such as VAO, Junior Assistant, Bill Collector, Typist, Steno-Typist, Forest Guard.",
+      "eligibility_text": [
+        "Minimum SSLC (Class 10) pass; adequate knowledge of Tamil",
+        "Age 18 to 32 years for 'Others'; up to 42 years for SC, ST, BC, MBC/DNC and destitute widows (varies by post — check notification)",
+        "One Time Registration (OTR) on tnpsc.gov.in is mandatory"
+      ],
+      "rules": {
+        "all": [
+          {
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": "You are 18 or older"
+          },
+          {
+            "any": [
+              {
+                "field": "age",
+                "op": "lte",
+                "value": 32,
+                "label": "Age up to 32 (Others)"
+              },
+              {
+                "all": [
+                  {
+                    "field": "category",
+                    "op": "in",
+                    "value": [
+                      "OBC",
+                      "SC",
+                      "ST"
+                    ],
+                    "label": "You are BC/MBC/SC/ST"
+                  },
+                  {
+                    "field": "age",
+                    "op": "lte",
+                    "value": 42,
+                    "label": "Age up to 42 (reserved categories)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "class_9_10",
+              "class_11_12",
+              "diploma",
+              "ug",
+              "pg",
+              "phd"
+            ],
+            "label": "You passed Class 10 (SSLC)"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "type": "photo",
+          "required": true
+        },
+        {
+          "type": "signature",
+          "required": true
+        },
+        {
+          "type": "aadhaar",
+          "required": true
+        },
+        {
+          "type": "marksheet",
+          "required": true
+        },
+        {
+          "type": "caste_certificate",
+          "required": false
+        }
+      ],
+      "apply_url": "https://www.tnpscexams.in/",
+      "source_url": "https://www.tnpsc.gov.in/",
+      "deadline": "Notification usually once a year (check TNPSC annual planner)",
+      "exam_spec_id": "tnpsc",
+      "tags": [
+        "tamil-nadu",
+        "government-job",
+        "tnpsc"
+      ]
+    }
+  ]
+}
