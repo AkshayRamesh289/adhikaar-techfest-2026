@@ -5,3 +5,6 @@ __pycache__/
 node_modules/
 dist/
 .DS_Store
+site.zip
+functions/schemes.json
+functions/doc_types.json
