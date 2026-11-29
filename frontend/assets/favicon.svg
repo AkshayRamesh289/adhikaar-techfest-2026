@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Adhikaar">
-  <rect width="64" height="64" rx="16" fill="#0B3D91"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".9">
+  <rect width="64" height="64" rx="16" fill="#5B7A61"/>
+  <g fill="none" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round" opacity=".9">
     <path d="M14 22a20 20 0 0 1 36 0"/>
   </g>
-  <path d="M20 54V31a12 12 0 0 1 24 0v23z" fill="#FFFFFF"/>
-  <path d="M26 41.5l4.6 4.6L39 37" fill="none" stroke="#0B3D91" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="13.5" r="3.2" fill="#FFFFFF"/>
-  <rect x="14" y="53" width="36" height="3.4" rx="1.7" fill="#FFFFFF"/>
+  <path d="M20 54V31a12 12 0 0 1 24 0v23z" fill="#F4F1EA"/>
+  <path d="M26 41.5l4.6 4.6L39 37" fill="none" stroke="#5B7A61" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="13.5" r="3.2" fill="#F4F1EA"/>
+  <rect x="14" y="53" width="36" height="3.4" rx="1.7" fill="#F4F1EA"/>
 </svg>

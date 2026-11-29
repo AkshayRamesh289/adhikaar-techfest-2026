@@ -244,7 +244,6 @@ function renderChrome() {
   tb.title = t(dark ? "nav.theme_light" : "nav.theme_dark");
 
   $(".skip-link").textContent = t("skip");
-  $("#util-note").textContent = t("util.note");
   $("#util-skip").textContent = t("util.skip");
   $("#brand-sub").textContent = t("header.sub");
   const cta = $("#header-cta");

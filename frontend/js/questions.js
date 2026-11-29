@@ -66,7 +66,7 @@ export const QUESTIONS = [
     options: [
       { value: "female", label: "Female", label_hi: "महिला" },
       { value: "male", label: "Male", label_hi: "पुरुष" },
-      { value: "transgender", label: "Transgender", label_hi: "ट्रांसजेंडर" },
+      { value: "transgender", label: "Others", label_hi: "अन्य" },
     ],
     showIf: null,
   },
@@ -157,7 +157,8 @@ export const QUESTIONS = [
     help: "Marks % of your last qualifying exam (convert CGPA × 9.5 if needed).",
     help_hi: "पिछली योग्यता परीक्षा के अंक % (CGPA हो तो × 9.5 करें)।",
     placeholder: "e.g. 72.5",
-    showIf: (p) => isStudent(p),
+    // No marks to ask about when the person has no formal education.
+    showIf: (p) => isStudent(p) && p.education_level !== "none",
   },
   {
     id: "land_acres", type: "number", min: 0, max: 10000, step: 0.1,
