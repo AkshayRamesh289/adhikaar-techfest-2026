@@ -310,6 +310,12 @@ class OcrError(Exception):
     pass
 
 
+class OcrUnavailable(Exception):
+    """Textract itself cannot be used (not subscribed, no access, throttled...).
+
+    Raised up to the API as a 503 so the frontend falls back to in-browser OCR."""
+
+
 def ocr_lines(s3, textract, bucket: str, key: str) -> list[str]:
     """Download the object and run Textract DetectDocumentText on its bytes.
 
@@ -337,7 +343,9 @@ def ocr_lines(s3, textract, bucket: str, key: str) -> list[str]:
             return []  # treated as unreadable
         if code in ("DocumentTooLargeException",):
             raise OcrError("File is too large for text recognition — compress it and upload again") from exc
-        raise OcrError("Text recognition service is busy — please try again in a minute") from exc
+        if code in ("ProvisionedThroughputExceededException", "ThrottlingException", "LimitExceededException"):
+            raise OcrError("Text recognition service is busy — please try again in a minute") from exc
+        raise OcrUnavailable(code or type(exc).__name__) from exc
     return [b.get("Text", "") for b in resp.get("Blocks", []) if b.get("BlockType") == "LINE"]
 
 
@@ -428,8 +436,11 @@ def verify(body: dict, *, s3, textract, bucket: str, today: date | None = None) 
     # OCR documents in parallel (boto3 clients are thread-safe) to stay well under
     # API Gateway's 30 s limit; map() keeps the request order.
     doc_types()  # warm the catalogue cache before threads start
-    with ThreadPoolExecutor(max_workers=min(4, len(docs))) as pool:
-        results = list(pool.map(one, docs))
+    try:
+        with ThreadPoolExecutor(max_workers=min(4, len(docs))) as pool:
+            results = list(pool.map(one, docs))
+    except OcrUnavailable as exc:
+        raise ApiError(503, "Text recognition is unavailable right now — please try again later") from exc
 
     return {
         "schemeId": scheme_id,

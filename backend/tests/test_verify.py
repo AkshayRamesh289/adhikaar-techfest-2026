@@ -148,6 +148,12 @@ class TestEndToEnd:
                   FakeTextract(error="ProvisionedThroughputExceededException"))
         assert res["documents"][0]["status"] == "warn" and "try again" in res["documents"][0]["checks"][0]["message"]
 
+    @pytest.mark.parametrize("code", ["SubscriptionRequiredException", "AccessDeniedException"])
+    def test_textract_unavailable_is_503_for_browser_fallback(self, code):
+        with pytest.raises(v.ApiError) as e:
+            run({"documents": [doc("aadhaar", "aadhaar")]}, objects("aadhaar"), FakeTextract(error=code))
+        assert e.value.status == 503
+
     def test_missing_object(self):
         res = run({"documents": [doc("nothere", "aadhaar")]}, {})
         assert res["documents"][0]["status"] == "warn" and "upload it again" in res["documents"][0]["checks"][0]["message"]
