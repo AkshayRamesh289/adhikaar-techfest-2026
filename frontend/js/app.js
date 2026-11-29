@@ -103,6 +103,7 @@ const ICONS = {
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
   arrowR: '<path d="M5 12h14M13 5l7 7-7 7"/>',
   arrowL: '<path d="M19 12H5M11 19l-7-7 7-7"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   ext: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
   fileCheck: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
@@ -209,11 +210,12 @@ async function getSchemeWithResult(id) {
 
 /* ------------------------------------------------------------------ chrome */
 const NAV = [
-  { route: "", key: "nav.home", short: "nav.home", ic: "home", mobileOnly: true },
-  { route: "check", key: "nav.check", short: "nav.check_short", ic: "search" },
-  { route: "results", key: "nav.results", short: "nav.results_short", ic: "fileCheck", needResults: true },
-  { route: "reducer", key: "nav.reducer", short: "nav.reducer_short", ic: "shrink" },
-  { route: "about", key: "nav.about", short: "nav.about", ic: "info" },
+  { route: "", key: "nav.home", short: "nav.home", ic: "home", group: "services" },
+  { route: "check", key: "nav.check", short: "nav.check_short", ic: "search", group: "services" },
+  { route: "results", key: "nav.results", short: "nav.results_short", ic: "fileCheck", needResults: true, group: "services" },
+  { route: "reducer", key: "nav.reducer", short: "nav.reducer_short", ic: "shrink", group: "services" },
+  { route: "about", key: "nav.about", short: "nav.about", ic: "info", group: "info" },
+  { route: "about#privacy", key: "footer.privacy", short: "footer.privacy", ic: "shield", group: "info", noActive: true },
 ];
 function activeRoute(view) {
   if (view === "scheme" || view === "verify") return "results";
@@ -225,15 +227,24 @@ function renderChrome() {
   const hasRes = !!(S.results && S.results.items);
   const top = $("#top-nav");
   top.setAttribute("aria-label", t("nav.main"));
-  top.innerHTML = NAV.filter((n) => !n.mobileOnly && (!n.needResults || hasRes)).map((n) =>
-    `<a href="#/${n.route}" class="nav-link${act === n.route ? " active" : ""}"${act === n.route ? ' aria-current="page"' : ""}>${esc(t(n.key))}</a>`).join("");
-  const bottom = $("#bottom-nav");
-  bottom.setAttribute("aria-label", t("nav.main"));
-  bottom.innerHTML = NAV.filter((n) => !n.needResults || hasRes).map((n) =>
-    `<a href="#/${n.route}" class="bn-link${act === n.route ? " active" : ""}"${act === n.route ? ' aria-current="page"' : ""}>${icon(n.ic)}<span>${esc(t(n.short))}</span></a>`).join("");
+  const navLink = (n) => {
+    const on = !n.noActive && act === n.route;
+    return `<a href="#/${n.route}" class="side-link${on ? " active" : ""}"${on ? ' aria-current="page"' : ""}>${icon(n.ic)}<span>${esc(t(n.key))}</span></a>`;
+  };
+  const group = (g, label) => `<p class="side-label">${esc(t(label))}</p>` +
+    NAV.filter((n) => n.group === g && (!n.needResults || hasRes)).map(navLink).join("");
+  top.innerHTML = group("services", "side.services") + group("info", "side.info") +
+    `<p class="side-label">${esc(t("footer.col_sources"))}</p>` +
+    [["https://www.myscheme.gov.in/", "myScheme"], ["https://scholarships.gov.in/", "NSP"], ["https://www.tnesevai.tn.gov.in/", "TN e-Sevai"]]
+      .map(([h, l]) => `<a href="${h}" class="side-link" target="_blank" rel="noopener">${icon("ext")}<span>${esc(l)}</span></a>`).join("");
+  $("#side-title").textContent = t("side.title");
+  $("#menu-btn").innerHTML = icon("menu");
+  $("#menu-btn").setAttribute("aria-label", t("side.open"));
+  $("#side-close").innerHTML = icon("x");
+  $("#side-close").setAttribute("aria-label", t("side.close"));
 
   const lb = $("#lang-btn");
-  lb.innerHTML = `${icon("lang")}<span>${esc(t("nav.lang"))}</span>`;
+  lb.innerHTML = `<span>${esc(t("nav.lang"))}</span>`;
   lb.setAttribute("aria-label", t("nav.lang_label"));
   lb.setAttribute("lang", isHi() ? "en" : "hi");
 
@@ -244,11 +255,6 @@ function renderChrome() {
   tb.title = t(dark ? "nav.theme_light" : "nav.theme_dark");
 
   $(".skip-link").textContent = t("skip");
-  $("#util-skip").textContent = t("util.skip");
-  $("#brand-sub").textContent = t("header.sub");
-  const cta = $("#header-cta");
-  cta.textContent = t("nav.check");
-  cta.hidden = act === "check";
   const ts = $("#text-size");
   ts.setAttribute("aria-label", t("util.text_size"));
   const curSize = document.documentElement.getAttribute("data-textsize") || "md";
@@ -265,40 +271,19 @@ function renderChrome() {
     banner.querySelector(".demo-x").onclick = () => { store.set(KEYS.demoDismissed, true); banner.hidden = true; };
   } else banner.hidden = true;
 
-  const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${esc(label)}${icon("ext")}</a>`;
   $("#site-footer").innerHTML = `
-    <div class="footer-main">
-      <div class="wrap footer-cols">
-        <div class="footer-brand">
-          <a class="brand" href="#/"><img src="assets/logo.svg" alt="" width="44" height="44" class="brand-mark"><span class="brand-text"><span class="brand-name">Adhikaar <span class="brand-alt" lang="hi">अधिकार</span></span></span></a>
-          <p class="footer-tag">${esc(t("app.tagline"))}</p>
-        </div>
-        <nav class="footer-col" aria-label="${esc(t("footer.col_services"))}">
-          <h2>${esc(t("footer.col_services"))}</h2>
-          <a href="#/check">${esc(t("nav.check"))}</a>
-          <a href="#/${hasRes ? "results" : "check"}">${esc(t("home.f2_title"))}</a>
-          <a href="#/reducer">${esc(t("nav.reducer"))}</a>
-        </nav>
-        <nav class="footer-col" aria-label="${esc(t("footer.col_help"))}">
-          <h2>${esc(t("footer.col_help"))}</h2>
-          <a href="#/about">${esc(t("nav.about"))}</a>
-          <a href="#/about#privacy">${esc(t("footer.privacy"))}</a>
-        </nav>
-        <nav class="footer-col" aria-label="${esc(t("footer.col_sources"))}">
-          <h2>${esc(t("footer.col_sources"))}</h2>
-          ${ext("https://www.myscheme.gov.in/", "myScheme")}
-          ${ext("https://scholarships.gov.in/", "National Scholarship Portal")}
-          ${ext("https://www.tnesevai.tn.gov.in/", "TN e-Sevai")}
-          <p class="footer-small">${esc(t("footer.sources_note"))}</p>
-        </nav>
-      </div>
-    </div>
-    <div class="footer-base">
-      <div class="wrap footer-base-inner">
-        <p class="footer-disclaimer">${icon("info")}<span>${esc(t("footer.disclaimer"))}</span></p>
-        <p class="footer-made">${esc(t("footer.updated"))} · ${esc(t("footer.made"))}${demoMode() ? ` · <span class="pill pill-quiet">${esc(t("demo.short"))}</span>` : ""}</p>
-      </div>
+    <div class="wrap-dash footer-inner">
+      <p class="footer-disclaimer">${icon("info")}<span>${esc(t("footer.disclaimer"))}</span></p>
+      <p class="footer-made">${esc(t("footer.updated"))} · ${esc(t("footer.made"))}${demoMode() ? ` · <span class="pill pill-quiet">${esc(t("demo.short"))}</span>` : ""}</p>
     </div>`;
+}
+function setSideNav(open) {
+  const side = $("#side-nav"), bd = $("#side-backdrop"), btn = $("#menu-btn");
+  side.classList.toggle("open", open);
+  bd.hidden = !open;
+  btn.setAttribute("aria-expanded", String(open));
+  document.body.classList.toggle("no-scroll", open && !isDesktop());
+  if (open && !isDesktop()) { const first = side.querySelector(".side-close"); if (first) first.focus(); }
 }
 function setTextSize(size) {
   const root = document.documentElement;
@@ -329,7 +314,7 @@ function toggleLang() {
 /* ------------------------------------------------------------------ router */
 function parseHash() {
   const raw = (location.hash || "#/").replace(/^#/, "") || "/";
-  const [path, qs] = raw.split("?");
+  const [path, qs] = raw.split("#")[0].split("?");
   const parts = path.split("/").filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch (_) { return p; } });
   return { parts, query: new URLSearchParams(qs || "") };
 }
@@ -398,93 +383,94 @@ async function viewHome(main) {
   const hasRes = S.results && S.results.items && S.results.items.length;
 
   main.innerHTML = `
-  <section class="hero">
-    <div class="hero-motif" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">${icon("sparkle")}${esc(t("home.eyebrow"))}</p>
-        <h1 class="display">${esc(t("home.title_a"))} <span class="hl">${esc(t("home.title_b"))}</span></h1>
-        <p class="lead">${esc(t("home.sub"))}</p>
-        <div class="cta-row">
-          <a class="btn btn-accent btn-lg" href="#/check">${esc(t("home.cta"))}<span class="btn-meta">${esc(t("home.cta_time"))}</span>${icon("arrowR")}</a>
-          <a class="btn btn-ghost btn-lg" href="#/reducer">${icon("shrink")}${esc(t("home.cta2"))}</a>
-        </div>
-        ${hasRes ? `<p class="resume"><a href="#/results">${icon("fileCheck")}${esc(t("nav.results"))} · ${S.results.items.length}</a></p>` : ""}
+  <div class="wrap-dash dash">
+    <h1 class="dash-h1">${esc(t("home.hello"))}</h1>
+    <p class="dash-sub">${esc(t("app.tagline"))}</p>
+
+    <a class="dcard dcard-amber" href="#/check">
+      <span class="dtile dtile-amber">${icon("search")}</span>
+      <span class="dcard-txt"><b>${esc(t("home.cta"))}</b><span id="cta-sub">${esc(t("home.cta_time"))}</span></span>
+      <span class="dcard-go">${icon("arrowR")}</span>
+    </a>
+    ${hasRes ? `<a class="dcard" href="#/results">
+      <span class="dtile">${icon("fileCheck")}</span>
+      <span class="dcard-txt"><b>${esc(t("home.card_results", { n: S.results.items.length }))}</b><span>${esc(t("home.card_results_sub"))}</span></span>
+      <span class="dcard-go">${icon("arrowR")}</span>
+    </a>` : ""}
+    <div class="dcard dcard-lilac">
+      <span class="dtile-plain">${icon("shield")}</span>
+      <span class="dcard-txt"><b>${esc(t("home.trust_title"))}</b><span>${esc(t("home.card_trust_sub"))}</span></span>
+    </div>
+
+    <section class="panel" aria-labelledby="feat-h">
+      <div class="panel-head">
+        <span class="dtile">${icon("layers")}</span>
+        <div><h2 id="feat-h" class="panel-label">${esc(t("home.services_title"))}</h2><p class="panel-sub">${esc(t("home.services_sub"))}</p></div>
       </div>
-      <div class="hero-visual" aria-hidden="true">${heroMock()}</div>
-    </div>
-  </section>
+      <div class="panel-body svc-list">
+        ${featureCard("search", "f1", "#/check", "c1")}
+        ${featureCard("fileCheck", "f2", hasRes ? "#/results" : "#/check", "c2")}
+        ${featureCard("shrink", "f3", "#/reducer", "c3")}
+      </div>
+    </section>
 
-  <section class="wrap stats" aria-label="Adhikaar at a glance">
-    <div class="stat"><b id="stat-schemes">—</b><span>${esc(t("home.stat_schemes"))}</span></div>
-    <div class="stat"><b id="stat-exams">—</b><span>${esc(t("home.stat_exams"))}</span></div>
-    <div class="stat"><b>2</b><span>${esc(t("home.stat_lang"))}</span></div>
-    <div class="stat"><b>0</b><span>${esc(t("home.stat_login"))}</span></div>
-  </section>
+    <section class="panel" aria-label="Adhikaar at a glance">
+      <div class="panel-body stats-row">
+        <div class="stat"><b id="stat-schemes">—</b><span>${esc(t("home.stat_schemes"))}</span></div>
+        <div class="stat"><b id="stat-exams">—</b><span>${esc(t("home.stat_exams"))}</span></div>
+        <div class="stat"><b>2</b><span>${esc(t("home.stat_lang"))}</span></div>
+        <div class="stat"><b>0</b><span>${esc(t("home.stat_login"))}</span></div>
+      </div>
+    </section>
 
-  <section class="wrap section" aria-labelledby="feat-h">
-    <div class="section-head">
-      <h2 id="feat-h" class="h2">${esc(t("home.services_title"))}</h2>
-      <p class="muted">${esc(t("home.services_sub"))}</p>
-    </div>
-    <div class="feature-grid">
-      ${featureCard("search", "f1", "#/check", "c1")}
-      ${featureCard("fileCheck", "f2", hasRes ? "#/results" : "#/check", "c2")}
-      ${featureCard("shrink", "f3", "#/reducer", "c3")}
-    </div>
-  </section>
-
-  <section class="section how-wrap" aria-labelledby="how-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="how-h" class="h2">${esc(t("home.how_title"))}</h2></div>
-      <ol class="how">
-        ${[1, 2, 3].map((i) => `<li class="how-step"><span class="how-num" aria-hidden="true">${i}</span><div><h3>${esc(t(`home.how${i}_t`))}</h3><p>${esc(t(`home.how${i}_b`))}</p></div></li>`).join("")}
+    <section class="panel" aria-labelledby="how-h">
+      <div class="panel-head">
+        <span class="dtile">${icon("clipboard")}</span>
+        <div><h2 id="how-h" class="panel-label">${esc(t("home.how_title"))}</h2></div>
+      </div>
+      <ol class="panel-body steps">
+        ${[1, 2, 3].map((i) => `<li><span class="step-n" aria-hidden="true">${i}</span><div><h3>${esc(t(`home.how${i}_t`))}</h3><p>${esc(t(`home.how${i}_b`))}</p></div></li>`).join("")}
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap section" aria-labelledby="trust-h">
-    <div class="trust">
-      <div class="trust-copy">
-        <span class="trust-badge">${icon("shield")}</span>
-        <h2 id="trust-h" class="h2">${esc(t("home.trust_title"))}</h2>
-        <p>${esc(t("home.trust_sub"))}</p>
+    <section class="panel" aria-labelledby="who-h">
+      <div class="panel-head">
+        <span class="dtile">${icon("users")}</span>
+        <div><h2 id="who-h" class="panel-label">${esc(t("home.who_title"))}</h2><p class="panel-sub">${esc(t("home.who_sub"))}</p></div>
       </div>
-      <ul class="trust-list">
-        ${trust.map(([ic, k]) => `<li><span class="t-ic">${icon(ic)}</span><div><h3>${esc(t(`home.${k}_t`))}</h3><p>${esc(t(`home.${k}_b`))}</p></div></li>`).join("")}
+      <ul class="panel-body who-list">
+        ${who.map(([ic, k]) => `<li><span class="who-ic">${icon(ic)}</span><div><h3>${esc(t(k))}</h3><p>${esc(t(k + "_b"))}</p></div></li>`).join("")}
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap section" aria-labelledby="who-h">
-    <div class="section-head"><h2 id="who-h" class="h2">${esc(t("home.who_title"))}</h2><p class="muted">${esc(t("home.who_sub"))}</p></div>
-    <ul class="who-grid">
-      ${who.map(([ic, k], i) => `<li class="who who-${i}"><span class="who-ic">${icon(ic)}</span><div><h3>${esc(t(k))}</h3><p>${esc(t(k + "_b"))}</p></div></li>`).join("")}
-    </ul>
-  </section>
-
-  <section class="wrap section">
-    <div class="final-cta">
-      <div class="final-motif" aria-hidden="true"></div>
-      <h2 class="h2">${esc(t("home.final_title"))}</h2>
-      <p>${esc(t("home.final_sub"))}</p>
-      <a class="btn btn-accent btn-lg" href="#/check">${esc(t("home.cta"))}${icon("arrowR")}</a>
-    </div>
-  </section>`;
+    <section class="panel" aria-labelledby="trust-h">
+      <div class="panel-head">
+        <span class="dtile">${icon("lock")}</span>
+        <div><h2 id="trust-h" class="panel-label">${esc(t("home.trust_title"))}</h2><p class="panel-sub">${esc(t("home.trust_sub"))}</p></div>
+      </div>
+      <ul class="panel-body trust-rows">
+        ${trust.map(([ic, k]) => `<li><span class="who-ic">${icon(ic)}</span><div><h3>${esc(t(`home.${k}_t`))}</h3><p>${esc(t(`home.${k}_b`))}</p></div></li>`).join("")}
+      </ul>
+    </section>
+  </div>`;
 
   // Live counts from data
   (async () => {
-    try { const s = await getSchemes(); const el = $("#stat-schemes"); if (el) el.textContent = s.length + (s.length >= 10 ? "+" : ""); } catch (_) {}
+    try {
+      const s = await getSchemes();
+      const n = s.length + (s.length >= 10 ? "+" : "");
+      const el = $("#stat-schemes"); if (el) el.textContent = n;
+      const sub = $("#cta-sub"); if (sub) sub.textContent = t("home.card_cta_sub", { n: s.length });
+    } catch (_) {}
     try { const ex = (M.data && (await M.data.loadExams())) || []; const n = ex.filter((e) => e.id !== "custom").length; const el = $("#stat-exams"); if (el) el.textContent = n; } catch (_) {}
   })();
 }
 function featureCard(ic, k, href, cls) {
-  return `<article class="feature ${cls}">
-    <span class="f-ic">${icon(ic)}</span>
-    <h3>${esc(t(`home.${k}_title`))}</h3>
-    <p>${esc(t(`home.${k}_body`))}</p>
-    <a class="f-link" href="${href}">${esc(t(`home.${k}_cta`))}${icon("arrowR")}</a>
-  </article>`;
+  return `<a class="svc ${cls}" href="${href}">
+    <span class="svc-ic">${icon(ic)}</span>
+    <span class="svc-txt"><b>${esc(t(`home.${k}_title`))}</b><span>${esc(t(`home.${k}_body`))}</span></span>
+    <span class="svc-go">${esc(t(`home.${k}_cta`))}${icon("arrowR")}</span>
+  </a>`;
 }
 function heroMock() {
   const rows = [
@@ -1730,6 +1716,11 @@ async function boot() {
   setLang(getLang());
   $("#lang-btn").addEventListener("click", toggleLang);
   $("#theme-btn").addEventListener("click", toggleTheme);
+  $("#menu-btn").addEventListener("click", () => setSideNav(!$("#side-nav").classList.contains("open")));
+  $("#side-close").addEventListener("click", () => { setSideNav(false); $("#menu-btn").focus(); });
+  $("#side-backdrop").addEventListener("click", () => setSideNav(false));
+  $("#top-nav").addEventListener("click", (e) => { if (e.target.closest("a") && !isDesktop()) setSideNav(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#side-nav").classList.contains("open")) { setSideNav(false); $("#menu-btn").focus(); } });
   $("#text-size").addEventListener("click", (e) => { const btn = e.target.closest("button[data-size]"); if (btn) setTextSize(btn.dataset.size); });
   try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderChrome); } catch (_) {}
   await loadModules();

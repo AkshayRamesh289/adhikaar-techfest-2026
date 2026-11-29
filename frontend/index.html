@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Adhikaar — your rights, your schemes, your documents</title>
   <meta name="description" content="Find government schemes, scholarships and entrance exams you are eligible for, pre-check your documents and resize exam upload files to official limits — free, no login, in English and Hindi.">
-  <meta name="theme-color" content="#F3E9DA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1A1612" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1714" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="Adhikaar — your rights, your schemes, your documents">
   <meta property="og:description" content="Find schemes and scholarships you’re eligible for, pre-check documents and resize exam files. Free, bilingual, no login.">
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     // Apply saved theme before first paint to avoid a flash.
@@ -33,53 +33,50 @@
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <div class="gov-strip" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="util-bar">
-    <div class="wrap util-inner">
-      <div class="util-tools">
-        <a class="util-link" href="#main" id="util-skip">Skip to main content</a>
-        <div class="text-size" role="group" id="text-size" aria-label="Text size">
-          <button type="button" data-size="sm" aria-label="Smaller text">A<sup>−</sup></button>
-          <button type="button" data-size="md" aria-label="Normal text">A</button>
-          <button type="button" data-size="lg" aria-label="Larger text">A<sup>+</sup></button>
-        </div>
-        <button type="button" class="util-btn lang-btn" id="lang-btn"></button>
-        <button type="button" class="util-btn icon-only" id="theme-btn"></button>
+  <header class="topbar" id="site-header">
+    <button type="button" class="tb-icon menu-btn" id="menu-btn" aria-controls="side-nav" aria-expanded="false" aria-label="Open menu"></button>
+    <a class="brand" href="#/" aria-label="Adhikaar home">
+      <img src="assets/logo.svg" alt="" width="34" height="34" class="brand-mark">
+      <span class="brand-name">Adhikaar</span>
+      <span class="brand-pill" lang="hi">अधिकार</span>
+    </a>
+    <div class="tb-tools">
+      <div class="text-size" role="group" id="text-size" aria-label="Text size">
+        <button type="button" data-size="sm" aria-label="Smaller text">A<sup>−</sup></button>
+        <button type="button" data-size="md" aria-label="Normal text">A</button>
+        <button type="button" data-size="lg" aria-label="Larger text">A<sup>+</sup></button>
       </div>
+      <button type="button" class="tb-pill lang-btn" id="lang-btn"></button>
+      <button type="button" class="tb-icon" id="theme-btn"></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="side-nav" id="side-nav" aria-label="Navigation">
+      <div class="side-head">
+        <span id="side-title">Navigation</span>
+        <button type="button" class="tb-icon side-close" id="side-close" aria-label="Close menu"></button>
+      </div>
+      <nav class="side-links" id="top-nav" aria-label="Main navigation"></nav>
+    </aside>
+    <div class="side-backdrop" id="side-backdrop" hidden></div>
+
+    <div class="content">
+      <div id="demo-banner" class="demo-banner" hidden></div>
+      <main id="main" tabindex="-1">
+        <div class="boot">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading Adhikaar…</p>
+        </div>
+        <noscript>
+          <div class="wrap"><p class="note">Adhikaar needs JavaScript to run. Please enable it in your browser settings.</p></div>
+        </noscript>
+      </main>
+      <footer class="site-footer" id="site-footer"></footer>
     </div>
   </div>
 
-  <div id="demo-banner" class="demo-banner" hidden></div>
-
-  <header class="site-header" id="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#/" aria-label="Adhikaar home">
-        <img src="assets/logo.svg" alt="" width="52" height="52" class="brand-mark">
-        <span class="brand-text">
-          <span class="brand-name">Adhikaar <span class="brand-alt" lang="hi">अधिकार</span></span>
-          <span class="brand-sub" id="brand-sub">Schemes · Scholarships · Documents</span>
-        </span>
-      </a>
-      <a class="btn btn-accent btn-sm header-cta" href="#/check" id="header-cta">Check eligibility</a>
-    </div>
-    <nav class="main-nav" aria-label="Main navigation">
-      <div class="wrap"><div class="top-nav" id="top-nav"></div></div>
-    </nav>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <div class="boot">
-      <div class="spinner" aria-hidden="true"></div>
-      <p>Loading Adhikaar…</p>
-    </div>
-    <noscript>
-      <div class="wrap"><p class="note">Adhikaar needs JavaScript to run. Please enable it in your browser settings.</p></div>
-    </noscript>
-  </main>
-
-  <footer class="site-footer" id="site-footer"></footer>
-
-  <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation"></nav>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation" hidden></nav>
 
   <div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
   <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
