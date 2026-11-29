@@ -1710,3 +1710,4 @@ a.dcard:hover { transform: translateY(-1px); border-color: var(--line-2); }
 .site-footer .footer-made { color: var(--ink-3); }
 .site-footer .pill-quiet { background: var(--surface-3); color: var(--ink-2); }
 .svc-txt { flex: 1 1 180px; }
+.topbar .brand-mark { width: 38px; height: 38px; border-radius: 0; object-fit: contain; }
