@@ -1711,3 +1711,5 @@ a.dcard:hover { transform: translateY(-1px); border-color: var(--line-2); }
 .site-footer .pill-quiet { background: var(--surface-3); color: var(--ink-2); }
 .svc-txt { flex: 1 1 180px; }
 .topbar .brand-mark { width: 38px; height: 38px; border-radius: 0; object-fit: contain; }
+.res-head .eyebrow.on-dark { background: var(--band-tile); color: var(--band-ink-2); border-color: var(--band-line); }
+@media (max-width: 440px) { html[lang="hi"] .brand-pill { display: none; } }
