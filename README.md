@@ -49,7 +49,7 @@ Browser (static site, EN/हिंदी, mobile-first)  ──  AWS Amplify Hos
                  ├── Amazon DynamoDB   schemes & eligibility rules
                  ├── Amazon S3         temporary document uploads (auto-deleted after 1 day)
                  └── Amazon Textract   reads text from uploaded certificates
-       Amazon CloudWatch (logs) · AWS Budgets (cost alert)
+       Amazon CloudWatch (logs)
 ```
 
 Full details and the reasoning behind every service: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

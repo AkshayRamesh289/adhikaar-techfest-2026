@@ -47,7 +47,6 @@ flowchart LR
 | **AWS IAM** | Least-privilege execution role | Lambda may only: read the Schemes table, `PutObject`/`GetObject` under `uploads/*` in our bucket, and call `textract:DetectDocumentText` |
 | **Amazon CloudWatch Logs** | Lambda logs for debugging | 7-day retention keeps cost at zero and avoids keeping data longer than needed |
 | **AWS SAM / CloudFormation** | Infrastructure as code (`backend/template.yaml`) | One command (`sam deploy`) creates everything reproducibly; `sam delete` removes it all |
-| **AWS Budgets** | $1 / zero-spend alert | Safety net for a student account |
 
 Region: **ap-south-1 (Mumbai)** — lowest latency for Indian users and keeps data in India.
 

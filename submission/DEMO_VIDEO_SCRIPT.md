@@ -5,6 +5,7 @@
 - Open https://main.d3dlb2xwe00s62.amplifyapp.com and clear old answers so the questions start fresh.
 - Keep ready: one **sample** income certificate photo (a mock or a masked copy; never a real Aadhaar), plus any passport photo and signature image for the file reducer.
 - For the AWS shot: have the AWS Console open in a tab on the Lambda function or CloudFormation stack `adhikaar` (Mumbai, ap-south-1).
+- On a phone, other pages (Check eligibility, File reducer, About) are in the ☰ menu at the top left.
 - Speak slowly. One speaker is fine; the timings below are the budget for each part.
 
 ---
@@ -32,7 +33,7 @@
 > "She finds any problem **now**, not weeks later in a rejection letter. Aadhaar numbers are always masked, and uploads are deleted automatically after one day."
 
 ### 1:45 – 2:15 · Feature 3: batch exam file reducer
-**Screen:** Open **File reducer** → pick **NEET (UG)** → all slots appear with their KB and pixel limits → drop the photo and signature → **Reduce all** → **Download all (ZIP)**.
+**Screen:** Open **File reducer** (on a phone it's in the ☰ menu at the top left; on a computer, in the left sidebar) → pick **NEET (UG)** → all slots appear with their KB and pixel limits → drop the photo and signature → **Reduce all** → **Download all (ZIP)**.
 **Say:**
 > "Next, exam forms. NEET, JEE, CUET, UPSC: each wants photos and signatures in different sizes. Priya picks her exam, drops in all her files at once, and gets every file resized to the exact official limits in one ZIP. This runs **on her phone**, so her files never leave the device."
 
