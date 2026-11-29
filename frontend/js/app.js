@@ -243,8 +243,21 @@ function renderChrome() {
   tb.setAttribute("aria-label", t(dark ? "nav.theme_light" : "nav.theme_dark"));
   tb.title = t(dark ? "nav.theme_light" : "nav.theme_dark");
 
-  $(".brand-name").textContent = "Adhikaar";
   $(".skip-link").textContent = t("skip");
+  $("#util-note").textContent = t("util.note");
+  $("#util-skip").textContent = t("util.skip");
+  $("#brand-sub").textContent = t("header.sub");
+  const cta = $("#header-cta");
+  cta.textContent = t("nav.check");
+  cta.hidden = act === "check";
+  const ts = $("#text-size");
+  ts.setAttribute("aria-label", t("util.text_size"));
+  const curSize = document.documentElement.getAttribute("data-textsize") || "md";
+  $$("button", ts).forEach((btn) => {
+    btn.setAttribute("aria-label", t(`util.text_${btn.dataset.size}`));
+    btn.title = t(`util.text_${btn.dataset.size}`);
+    btn.setAttribute("aria-pressed", String(btn.dataset.size === curSize));
+  });
 
   const banner = $("#demo-banner");
   if (demoMode() && !store.get(KEYS.demoDismissed, false)) {
@@ -253,21 +266,46 @@ function renderChrome() {
     banner.querySelector(".demo-x").onclick = () => { store.set(KEYS.demoDismissed, true); banner.hidden = true; };
   } else banner.hidden = true;
 
+  const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${esc(label)}${icon("ext")}</a>`;
   $("#site-footer").innerHTML = `
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <a class="brand" href="#/"><img src="assets/logo.svg" alt="" width="32" height="32" class="brand-mark"><span class="brand-text"><span class="brand-name">Adhikaar</span><span class="brand-alt" lang="hi">अधिकार</span></span></a>
-        <p class="footer-tag">${esc(t("app.tagline"))}</p>
+    <div class="footer-main">
+      <div class="wrap footer-cols">
+        <div class="footer-brand">
+          <a class="brand" href="#/"><img src="assets/logo.svg" alt="" width="44" height="44" class="brand-mark"><span class="brand-text"><span class="brand-name">Adhikaar <span class="brand-alt" lang="hi">अधिकार</span></span></span></a>
+          <p class="footer-tag">${esc(t("app.tagline"))}</p>
+        </div>
+        <nav class="footer-col" aria-label="${esc(t("footer.col_services"))}">
+          <h2>${esc(t("footer.col_services"))}</h2>
+          <a href="#/check">${esc(t("nav.check"))}</a>
+          <a href="#/${hasRes ? "results" : "check"}">${esc(t("home.f2_title"))}</a>
+          <a href="#/reducer">${esc(t("nav.reducer"))}</a>
+        </nav>
+        <nav class="footer-col" aria-label="${esc(t("footer.col_help"))}">
+          <h2>${esc(t("footer.col_help"))}</h2>
+          <a href="#/about">${esc(t("nav.about"))}</a>
+          <a href="#/about#privacy">${esc(t("footer.privacy"))}</a>
+        </nav>
+        <nav class="footer-col" aria-label="${esc(t("footer.col_sources"))}">
+          <h2>${esc(t("footer.col_sources"))}</h2>
+          ${ext("https://www.myscheme.gov.in/", "myScheme")}
+          ${ext("https://scholarships.gov.in/", "National Scholarship Portal")}
+          ${ext("https://www.tnesevai.tn.gov.in/", "TN e-Sevai")}
+          <p class="footer-small">${esc(t("footer.sources_note"))}</p>
+        </nav>
       </div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="#/check">${esc(t("nav.check"))}</a>
-        <a href="#/reducer">${esc(t("nav.reducer"))}</a>
-        <a href="#/about">${esc(t("nav.about"))}</a>
-        <a href="#/about#privacy">${esc(t("footer.privacy"))}</a>
-      </nav>
-      <p class="footer-disclaimer">${icon("info")}<span>${esc(t("footer.disclaimer"))}</span></p>
-      <p class="footer-made">${esc(t("footer.made"))}${demoMode() ? ` · <span class="pill pill-quiet">${esc(t("demo.short"))}</span>` : ""}</p>
+    </div>
+    <div class="footer-base">
+      <div class="wrap footer-base-inner">
+        <p class="footer-disclaimer">${icon("info")}<span>${esc(t("footer.disclaimer"))}</span></p>
+        <p class="footer-made">${esc(t("footer.updated"))} · ${esc(t("footer.made"))}${demoMode() ? ` · <span class="pill pill-quiet">${esc(t("demo.short"))}</span>` : ""}</p>
+      </div>
     </div>`;
+}
+function setTextSize(size) {
+  const root = document.documentElement;
+  root.setAttribute("data-textsize", size === "sm" || size === "lg" ? size : "md");
+  try { localStorage.setItem("adhikaar.textsize", size); } catch (_) {}
+  renderChrome();
 }
 
 /* ------------------------------------------------------------------ theme + lang */
@@ -387,8 +425,8 @@ async function viewHome(main) {
 
   <section class="wrap section" aria-labelledby="feat-h">
     <div class="section-head">
-      <h2 id="feat-h" class="h2">${esc(t("home.features_title"))}</h2>
-      <p class="muted">${esc(t("home.features_sub"))}</p>
+      <h2 id="feat-h" class="h2">${esc(t("home.services_title"))}</h2>
+      <p class="muted">${esc(t("home.services_sub"))}</p>
     </div>
     <div class="feature-grid">
       ${featureCard("search", "f1", "#/check", "c1")}
@@ -1693,6 +1731,7 @@ async function boot() {
   setLang(getLang());
   $("#lang-btn").addEventListener("click", toggleLang);
   $("#theme-btn").addEventListener("click", toggleTheme);
+  $("#text-size").addEventListener("click", (e) => { const btn = e.target.closest("button[data-size]"); if (btn) setTextSize(btn.dataset.size); });
   try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderChrome); } catch (_) {}
   await loadModules();
   const missing = Object.entries(M).filter(([, v]) => !v).map(([k]) => k);

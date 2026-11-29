@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Adhikaar — your rights, your schemes, your documents</title>
   <meta name="description" content="Find government schemes, scholarships and entrance exams you are eligible for, pre-check your documents and resize exam upload files to official limits — free, no login, in English and Hindi.">
-  <meta name="theme-color" content="#1E2A78" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B3D91" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E1124" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="Adhikaar — your rights, your schemes, your documents">
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     // Apply saved theme before first paint to avoid a flash.
@@ -24,6 +24,8 @@
         if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th);
         var lg = localStorage.getItem("adhikaar.lang");
         if (lg === "hi") document.documentElement.lang = "hi";
+        var ts = localStorage.getItem("adhikaar.textsize");
+        if (ts === "sm" || ts === "lg") document.documentElement.setAttribute("data-textsize", ts);
       } catch (e) {}
     })();
   </script>
@@ -31,23 +33,39 @@
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
+  <div class="gov-strip" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="util-bar">
+    <div class="wrap util-inner">
+      <p class="util-note" id="util-note">Free public-service tool · Not a Government of India website</p>
+      <div class="util-tools">
+        <a class="util-link" href="#main" id="util-skip">Skip to main content</a>
+        <div class="text-size" role="group" id="text-size" aria-label="Text size">
+          <button type="button" data-size="sm" aria-label="Smaller text">A<sup>−</sup></button>
+          <button type="button" data-size="md" aria-label="Normal text">A</button>
+          <button type="button" data-size="lg" aria-label="Larger text">A<sup>+</sup></button>
+        </div>
+        <button type="button" class="util-btn lang-btn" id="lang-btn"></button>
+        <button type="button" class="util-btn icon-only" id="theme-btn"></button>
+      </div>
+    </div>
+  </div>
+
   <div id="demo-banner" class="demo-banner" hidden></div>
 
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#/" aria-label="Adhikaar home">
-        <img src="assets/logo.svg" alt="" width="36" height="36" class="brand-mark">
+        <img src="assets/logo.svg" alt="" width="52" height="52" class="brand-mark">
         <span class="brand-text">
-          <span class="brand-name">Adhikaar</span>
-          <span class="brand-alt" lang="hi">अधिकार</span>
+          <span class="brand-name">Adhikaar <span class="brand-alt" lang="hi">अधिकार</span></span>
+          <span class="brand-sub" id="brand-sub">Schemes · Scholarships · Documents</span>
         </span>
       </a>
-      <nav class="top-nav" id="top-nav" aria-label="Main navigation"></nav>
-      <div class="header-tools">
-        <button type="button" class="tool-btn lang-btn" id="lang-btn"></button>
-        <button type="button" class="tool-btn icon-only" id="theme-btn"></button>
-      </div>
+      <a class="btn btn-accent btn-sm header-cta" href="#/check" id="header-cta">Check eligibility</a>
     </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <div class="wrap"><div class="top-nav" id="top-nav"></div></div>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
