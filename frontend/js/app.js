@@ -1661,7 +1661,7 @@ async function viewAbout(main) {
     <article class="about-sec">
       <h2 class="h2">${icon("users")}${esc(t("about.team_t"))}</h2>
       <p>${esc(t("about.team_b"))}</p>
-      <ul class="team">${["Team member 1", "Team member 2", "Team member 3", "Team member 4"].map((n, i) => `<li><span class="avatar av-${i}" aria-hidden="true">${n.slice(-1)}</span><span><b>${n}</b><span class="muted tiny">${["Frontend & design", "Backend & AWS", "Data & research", "Rules engine"][i]}</span></span></li>`).join("")}</ul>
+      <ul class="team">${["R Akshay", "NM Srivinu", "Suganthan S", "Aswin S"].map((n, i) => `<li><span class="avatar av-${i}" aria-hidden="true">${n.split(" ").reduce((a, b) => (b.length > a.length ? b : a))[0]}</span><span><b>${n}</b><span class="muted tiny">${["Frontend & design", "Backend & AWS", "Data & research", "Rules engine"][i]}</span></span></li>`).join("")}</ul>
     </article>
     <article class="about-sec disclaimer">
       <h2 class="h3">${icon("info")}${esc(t("about.disclaimer_t"))}</h2>
