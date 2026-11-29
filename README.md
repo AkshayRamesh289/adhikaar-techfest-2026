@@ -12,6 +12,8 @@ English & हिंदी, built mobile-first on AWS.
 
 ![Home](docs/screenshots/home-desktop-light.jpg)
 
+**Live app:** https://main.d3dlb2xwe00s62.amplifyapp.com
+
 ## The problem
 
 - Crores of rupees in welfare schemes and scholarships go unclaimed every year — usually not because people are
@@ -31,9 +33,9 @@ English & हिंदी, built mobile-first on AWS.
 | **Batch file reducer** | Pick an exam → every required file slot shown at once with its official limits → drop all files → **Reduce all** → download one ZIP. Images are cropped/resized/compressed to the exact KB & pixel range; PDFs are compressed; images are converted to PDF where required. Runs fully in the browser — files never leave the device. |
 
 <p>
-<img src="docs/screenshots/check-gender-mobile-light.jpg" width="24%">
+<img src="docs/screenshots/check-mobile-light.jpg" width="24%">
 <img src="docs/screenshots/results-mobile-light.jpg" width="24%">
-<img src="docs/screenshots/reducer-done-mobile-light.jpg" width="24%">
+<img src="docs/screenshots/reducer-mobile-light.jpg" width="24%">
 <img src="docs/screenshots/home-mobile-light-hi.jpg" width="24%">
 </p>
 
