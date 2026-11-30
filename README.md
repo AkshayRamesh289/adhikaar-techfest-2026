@@ -27,16 +27,17 @@ English & हिंदी, built mobile-first on AWS.
 
 | Feature | How |
 |---|---|
-| **Eligibility check** | 10–14 adaptive questions (age, state, income, category, studies, occupation…). A rule engine matches you against **56 central, Tamil Nadu and exam entries** and explains *why* you match, what failed and what's still unknown. |
+| **Verify my documents** (start here) | Pick a scheme or scholarship → optionally answer only its 2–6 questions for an instant *Am I eligible?* → upload each required document. Every document is checked against that scheme's rules, and missing required documents are flagged. |
+| **Eligibility check** | 10–14 adaptive questions (blank every time) (age, state, income, category, studies, occupation…). A rule engine matches you against **56 central, Tamil Nadu and exam entries** and explains *why* you match, what failed and what's still unknown. |
 | **Scheme details** | Benefits, eligibility, required-documents checklist, **official apply link** and **source link** (myScheme / NSP / ministry portals). |
 | **Document pre-check** | Upload income/caste certificate, Aadhaar, marksheet, passbook… Text is read with **Amazon Textract** (or on-device OCR in demo mode) and checked against the scheme's rules: income limit, category, marks, state, name match across documents, certificate validity. Aadhaar is always masked. |
 | **Batch file reducer** | Pick an exam → every required file slot shown at once with its official limits → drop all files → **Reduce all** → download one ZIP. Images are cropped/resized/compressed to the exact KB & pixel range; PDFs are compressed; images are converted to PDF where required. Runs fully in the browser — files never leave the device. |
 
 <p>
-<img src="docs/screenshots/check-mobile-light.jpg" width="24%">
+<img src="docs/screenshots/documents-mobile-light.jpg" width="24%">
+<img src="docs/screenshots/quick-eligibility-mobile-light.jpg" width="24%">
 <img src="docs/screenshots/results-mobile-light.jpg" width="24%">
 <img src="docs/screenshots/reducer-mobile-light.jpg" width="24%">
-<img src="docs/screenshots/home-mobile-light-hi.jpg" width="24%">
 </p>
 
 ## Architecture (AWS Free Tier)

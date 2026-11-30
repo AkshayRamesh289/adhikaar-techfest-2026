@@ -17,8 +17,8 @@ Team: R Akshay · NM Srivinu · Suganthan S · Aswin S
 
 A fully serverless web app with three features:
 
-1. **Eligibility check.** Adaptive questions are matched by a rule engine against 56 schemes, scholarships and exams (47 central and 9 Tamil Nadu), with reasons for every result.
-2. **Document pre-check.** The user uploads a certificate, its text is read by OCR, and it is checked against the chosen scheme's rules (income limit, category, marks, state, validity, name match).
+1. **Verify my documents (the starting point).** The user picks a scheme or scholarship, can answer only that scheme's 2–6 questions for an instant "Am I eligible?" result, then uploads its required documents. Each document's text is read by OCR and checked against the scheme's rules (income limit, category, marks, state, validity, name match); missing required documents are flagged.
+2. **Eligibility check.** Adaptive questions (blank each time) are matched by a rule engine against 56 schemes, scholarships and exams (47 central and 9 Tamil Nadu), with reasons for every result.
 3. **Batch exam file reducer.** Photos, signatures and certificates are resized for 10 exam and portal presets (JEE Main, NEET, CUET, CLAT, GATE, UPSC, SSC, TNPSC, NSP, TN e-Sevai) plus a custom option. This runs fully in the browser.
 
 ## 2. Architecture
@@ -39,6 +39,8 @@ Citizen's phone browser (EN / हिंदी, mobile-first)
 
 Infrastructure as code: AWS SAM / CloudFormation · Logs: Amazon CloudWatch · Permissions: AWS IAM
 ```
+
+**Per-scheme quick check:** the questions shown are derived from the fields used in that scheme's rule tree, and the same three-valued engine evaluates the answers in the browser — instantly, with nothing sent anywhere.
 
 **Eligibility flow:** `POST /eligibility` → Lambda evaluates every scheme's rule tree with three-valued logic (pass / fail / unknown) → returns *eligible* and *maybe* results with reasons.
 
