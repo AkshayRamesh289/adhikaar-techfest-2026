@@ -80,7 +80,7 @@ def extract(body: dict, *, bedrock, textract, model_id: str) -> dict:
                 return {"text": text, "engine": "bedrock:" + model_id}
         except Exception as exc:  # noqa: BLE001
             errors.append(_code(exc))
-            log.warning("Bedrock unavailable: %s", _code(exc))
+            log.warning("Bedrock unavailable: %s: %s", _code(exc), str(exc)[:300])
     if textract is not None and fmt != "webp":
         try:
             text = textract_text(textract, raw)
@@ -88,7 +88,7 @@ def extract(body: dict, *, bedrock, textract, model_id: str) -> dict:
                 return {"text": text, "engine": "textract"}
         except Exception as exc:  # noqa: BLE001
             errors.append(_code(exc))
-            log.warning("Textract unavailable: %s", _code(exc))
+            log.warning("Textract unavailable: %s: %s", _code(exc), str(exc)[:200])
     raise ApiError(503, "Document reader is unavailable right now (" + ", ".join(errors or ["no text"]) + ") — reading on the device instead")
 
 
