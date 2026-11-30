@@ -12,7 +12,7 @@ English & हिंदी, built mobile-first on AWS.
 
 ![Home](docs/screenshots/home-desktop-light.jpg)
 
-**Live app:** https://main.d3dlb2xwe00s62.amplifyapp.com
+**Working website:** https://main.d3dlb2xwe00s62.amplifyapp.com
 
 ## The problem
 
@@ -47,7 +47,7 @@ English & हिंदी, built mobile-first on AWS.
 ## Architecture (AWS Free Tier)
 
 ```
-Browser (static site, EN/हिंदी, mobile-first)  ──  AWS Amplify Hosting  (live URL)
+Browser (static site, EN/हिंदी, mobile-first)  ──  AWS Amplify Hosting  (working website)
    │  file reducer runs in-browser (privacy, zero cost)
    └── Amazon API Gateway (HTTP API)
           └── AWS Lambda (Python 3.12, arm64)

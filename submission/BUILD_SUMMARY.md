@@ -5,7 +5,7 @@ Team: R Akshay · NM Srivinu · Suganthan S · Aswin S
 
 | | |
 |---|---|
-| **Live app** | https://main.d3dlb2xwe00s62.amplifyapp.com |
+| **Working website** | https://main.d3dlb2xwe00s62.amplifyapp.com |
 | **Backend API** | https://ijbf0vlc6d.execute-api.ap-south-1.amazonaws.com (try `/health`) |
 | **Code** | https://github.com/AkshayRamesh289/adhikaar-techfest-2026 |
 | **Region** | ap-south-1 (Mumbai): lowest latency for Indian users, and data stays in India |

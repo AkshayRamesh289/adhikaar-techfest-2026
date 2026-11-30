@@ -5,7 +5,7 @@
 Techfest 2026-27 · Campus to Cloud Hackathon (AWS)
 Team: R Akshay · NM Srivinu · Suganthan S · Aswin S
 
-- Live app: https://main.d3dlb2xwe00s62.amplifyapp.com
+- Working website: https://main.d3dlb2xwe00s62.amplifyapp.com
 - Code: https://github.com/AkshayRamesh289/adhikaar-techfest-2026
 
 ---
