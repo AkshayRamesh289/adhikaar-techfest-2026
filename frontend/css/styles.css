@@ -1713,3 +1713,14 @@ a.dcard:hover { transform: translateY(-1px); border-color: var(--line-2); }
 .topbar .brand-mark { width: 38px; height: 38px; border-radius: 0; object-fit: contain; }
 .res-head .eyebrow.on-dark { background: var(--band-tile); color: var(--band-ink-2); border-color: var(--band-line); }
 @media (max-width: 440px) { html[lang="hi"] .brand-pill { display: none; } }
+
+/* documents-first: scheme picker */
+.doc-steps { list-style: none; margin: 4px 0 4px; padding: 0; display: grid; gap: 8px; }
+.doc-steps li { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: .9375rem; }
+@media (min-width: 760px) { .doc-steps { grid-template-columns: repeat(3, 1fr); } }
+.doc-search { width: 100%; margin-top: 8px; min-height: 44px; }
+.doc-match { color: var(--green-text); font-weight: 600; }
+.doc-none { padding: 0 20px 16px; }
+#doc-list li { list-style: none; }
+#doc-list li + li .svc { border-top: 1px solid var(--line); border-radius: 0; }
+.vr-missing { margin-bottom: 14px; }

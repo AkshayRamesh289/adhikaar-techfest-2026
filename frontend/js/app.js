@@ -211,6 +211,7 @@ async function getSchemeWithResult(id) {
 /* ------------------------------------------------------------------ chrome */
 const NAV = [
   { route: "", key: "nav.home", short: "nav.home", ic: "home", group: "services" },
+  { route: "documents", key: "nav.docs", short: "nav.docs_short", ic: "fileCheck", group: "services" },
   { route: "check", key: "nav.check", short: "nav.check_short", ic: "search", group: "services" },
   { route: "results", key: "nav.results", short: "nav.results_short", ic: "fileCheck", needResults: true, group: "services" },
   { route: "reducer", key: "nav.reducer", short: "nav.reducer_short", ic: "shrink", group: "services" },
@@ -218,7 +219,8 @@ const NAV = [
   { route: "about#privacy", key: "footer.privacy", short: "footer.privacy", ic: "shield", group: "info", noActive: true },
 ];
 function activeRoute(view) {
-  if (view === "scheme" || view === "verify") return "results";
+  if (view === "verify") return "documents";
+  if (view === "scheme") return "results";
   return view;
 }
 function renderChrome() {
@@ -318,7 +320,7 @@ function parseHash() {
   const parts = path.split("/").filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch (_) { return p; } });
   return { parts, query: new URLSearchParams(qs || "") };
 }
-const TITLES = { "": null, check: "wiz.title", results: "res.title", reducer: "red.title", about: "about.title", verify: "ver.title" };
+const TITLES = { "": null, check: "wiz.title", results: "res.title", reducer: "red.title", about: "about.title", verify: "ver.title", documents: "docs.title" };
 
 async function router() {
   const { parts, query } = parseHash();
@@ -344,6 +346,7 @@ async function router() {
       case "check": return viewCheck(main, query);
       case "results": return viewResults(main);
       case "scheme": return viewScheme(main, parts[1] || "");
+      case "documents": return viewDocuments(main);
       case "verify": return viewVerify(main, parts[1] || "");
       case "reducer": return viewReducer(main, query);
       case "about": return viewAbout(main);
@@ -387,8 +390,13 @@ async function viewHome(main) {
     <h1 class="dash-h1">${esc(t("home.hello"))}</h1>
     <p class="dash-sub">${esc(t("app.tagline"))}</p>
 
-    <a class="dcard dcard-amber" href="#/check">
-      <span class="dtile dtile-amber">${icon("search")}</span>
+    <a class="dcard dcard-amber" href="#/documents">
+      <span class="dtile dtile-amber">${icon("fileCheck")}</span>
+      <span class="dcard-txt"><b>${esc(t("home.card_docs"))}</b><span>${esc(t("home.card_docs_sub"))}</span></span>
+      <span class="dcard-go">${icon("arrowR")}</span>
+    </a>
+    <a class="dcard" href="#/check">
+      <span class="dtile">${icon("search")}</span>
       <span class="dcard-txt"><b>${esc(t("home.cta"))}</b><span id="cta-sub">${esc(t("home.cta_time"))}</span></span>
       <span class="dcard-go">${icon("arrowR")}</span>
     </a>
@@ -408,8 +416,8 @@ async function viewHome(main) {
         <div><h2 id="feat-h" class="panel-label">${esc(t("home.services_title"))}</h2><p class="panel-sub">${esc(t("home.services_sub"))}</p></div>
       </div>
       <div class="panel-body svc-list">
+        ${featureCard("fileCheck", "f2", "#/documents", "c2")}
         ${featureCard("search", "f1", "#/check", "c1")}
-        ${featureCard("fileCheck", "f2", hasRes ? "#/results" : "#/check", "c2")}
         ${featureCard("shrink", "f3", "#/reducer", "c3")}
       </div>
     </section>
@@ -1076,16 +1084,19 @@ async function viewVerify(main, id) {
     S.verify = { schemeId: id, files: {}, urls: {}, name: S.profile.name || "", result: null, busy: false };
   }
   const docs = (r.documents || []).length ? r.documents : [{ type: "aadhaar", required: true }, { type: "income_certificate", required: true }];
+  S.verify.docs = docs;
+  const nReq = docs.filter((d) => d.required !== false).length;
   const demo = demoMode();
   main.innerHTML = `
   <section class="wrap-mid page-pad">
-    <a class="back-link" href="#/scheme/${encodeURIComponent(id)}">${icon("arrowL")}${esc(t("ver.back_scheme"))}</a>
+    <a class="back-link" href="#/documents">${icon("arrowL")}${esc(t("docs.change"))}</a>
     <header class="page-head">
       <span class="ph-ic">${icon("fileCheck")}</span>
       <div><h1 class="h1">${esc(t("ver.title"))}</h1>
       <p class="ph-for">${esc(t("ver.for"))}: <b>${esc(pick(r, "name"))}</b></p>
       <p class="muted">${esc(t("ver.sub"))}</p></div>
     </header>
+    <div class="note">${icon("clipboard")}<span><b>${esc(t("docs.needs", { n: docs.length, r: nReq }))}</b> ${docs.map((d) => esc(docLabel(d.type)) + (d.required !== false ? "" : ` (${esc(t("docs.optional"))})`)).join(" · ")}</span></div>
     <p class="note ${demo ? "note-demo" : ""}">${icon(demo ? "phone" : "lock")}<span>${esc(t(demo ? "ver.demo_note" : "ver.live_note"))}</span></p>
     <form id="ver-form" class="ver-form" novalidate>
       <div class="field">
@@ -1106,6 +1117,48 @@ async function viewVerify(main, id) {
   docs.forEach((d) => wireUploadSlot(d));
   form.addEventListener("submit", (e) => { e.preventDefault(); runVerify(r); });
   if (S.verify.result) renderVerifyResult(S.verify.result);
+}
+async function viewDocuments(main) {
+  main.innerHTML = loadingState();
+  await ensureDocTypes();
+  const schemes = await getSchemes();
+  const ok = new Set(((S.results && S.results.items) || []).map((r) => r.id));
+  const list = [...schemes].sort((a, b) => (ok.has(b.id) - ok.has(a.id)) || pick(a, "name").localeCompare(pick(b, "name")));
+  const row = (sc) => {
+    const docs = sc.documents || [];
+    const req = docs.filter((d) => d.required !== false).length;
+    return `<li><a class="svc doc-pick" href="#/verify/${encodeURIComponent(sc.id)}" data-q="${esc((sc.name + " " + (sc.name_hi || "") + " " + (sc.tags || []).join(" ")).toLowerCase())}">
+      <span class="svc-ic">${icon(CAT_ICON[sc.category] || "file")}</span>
+      <span class="svc-txt"><b>${esc(pick(sc, "name"))}</b><span>${esc(levelLabel(sc))} · ${esc(typeLabel(sc.type))} · ${esc(t("docs.count", { n: docs.length || 2, r: req || 2 }))}${ok.has(sc.id) ? ` · <b class="doc-match">${esc(t("docs.matches"))}</b>` : ""}</span></span>
+      <span class="svc-go">${esc(t("docs.pick"))}${icon("arrowR")}</span>
+    </a></li>`;
+  };
+  main.innerHTML = `
+  <div class="wrap-dash dash">
+    <h1 class="dash-h1">${esc(t("docs.title"))}</h1>
+    <p class="dash-sub">${esc(t("docs.sub"))}</p>
+    <ol class="doc-steps">
+      <li><span class="step-n">1</span>${esc(t("docs.step1"))}</li>
+      <li><span class="step-n">2</span>${esc(t("docs.step2"))}</li>
+      <li><span class="step-n">3</span>${esc(t("docs.step3"))}</li>
+    </ol>
+    <section class="panel">
+      <div class="panel-head">
+        <span class="dtile">${icon("search")}</span>
+        <div style="flex:1"><label for="doc-q" class="panel-label">${esc(t("docs.choose"))}</label>
+        <input id="doc-q" class="text-input doc-search" type="search" placeholder="${esc(t("docs.search"))}" autocomplete="off"></div>
+      </div>
+      <ul class="panel-body svc-list" id="doc-list">${list.map(row).join("")}</ul>
+      <p class="muted small doc-none" id="doc-none" hidden>${esc(t("docs.none"))}</p>
+    </section>
+  </div>`;
+  const q = $("#doc-q");
+  q.addEventListener("input", () => {
+    const v = q.value.trim().toLowerCase();
+    let shown = 0;
+    $$("#doc-list .doc-pick").forEach((a) => { const hit = !v || a.dataset.q.includes(v); a.parentElement.hidden = !hit; if (hit) shown++; });
+    $("#doc-none").hidden = shown > 0;
+  });
 }
 function uploadSlotHTML(d) {
   const meta = docMeta(d.type);
@@ -1267,7 +1320,9 @@ function fmtField(k, v) {
 function renderVerifyResult(res) {
   const out = $("#ver-out"); if (!out) return;
   if (!res || !Array.isArray(res.documents)) { out.innerHTML = `<div class="banner banner-fail">${icon("alert")}<b>${esc(t("ver.failed"))}</b></div>`; return; }
-  const ov = res.overall || "warn";
+  const sent = new Set(res.documents.map((d) => d.docType));
+  const missing = (S.verify.docs || []).filter((d) => d.required !== false && !sent.has(d.type));
+  const ov = missing.length ? "fail" : (res.overall || "warn");
   const statusIc = (s) => s === "pass" ? "check" : s === "fail" ? "x" : "alert";
   const stTxt = (s) => t(s === "pass" ? "ver.check_pass" : s === "fail" ? "ver.check_fail" : "ver.check_warn");
   out.innerHTML = `
@@ -1276,6 +1331,10 @@ function renderVerifyResult(res) {
       <div><b>${esc(t(`ver.overall_${ov}`))}</b>
       <p>${res.documents.length} · ${res.documents.map((d) => esc(d.label || docLabel(d.docType))).join(" · ")}</p></div>
     </div>
+    ${missing.length ? `<article class="vr-card vr-fail vr-missing">
+      <header class="vr-head"><span class="doc-ic">${icon("alert")}</span><h3>${esc(t("docs.missing_title", { n: missing.length }))}</h3></header>
+      <ul class="checks">${missing.map((d) => `<li class="ck-fail"><span class="ck-ic">❌</span><span><b>${esc(docLabel(d.type))}</b> — ${esc(t("docs.missing_one"))}</span></li>`).join("")}</ul>
+    </article>` : ""}
     <div class="vr-grid">
     ${res.documents.map((d) => {
       const fields = Object.entries(d.extracted || {}).filter(([k, v]) => !isEmpty(v) && !/^(raw_?text|text|lines)$/i.test(k));
@@ -1300,6 +1359,7 @@ function renderVerifyResult(res) {
     <div class="btn-row">
       <button type="button" class="btn btn-ghost" id="ver-again">${icon("refresh")}${esc(t("ver.again"))}</button>
       <a class="btn btn-primary" href="#/scheme/${encodeURIComponent(res.schemeId || S.verify.schemeId)}">${esc(t("ver.back_scheme"))}</a>
+      <a class="btn btn-ghost" href="#/check">${icon("search")}${esc(t("docs.next_check"))}</a>
     </div>`;
   $("#ver-again").addEventListener("click", () => { S.verify.result = null; out.innerHTML = ""; $("#ver-form")?.scrollIntoView({ behavior: "smooth" }); });
   const b = $("#ver-banner"); b && b.focus({ preventScroll: true });
