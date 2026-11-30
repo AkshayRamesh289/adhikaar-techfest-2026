@@ -5,6 +5,7 @@ GET  /schemes       -> {"items": [...]}
 POST /eligibility   -> {"results": [...], "count": n}
 POST /upload-url    -> {"uploadUrl", "key", "expiresIn"}
 POST /verify        -> VerifyResponse (CONTRACT §8)
+POST /extract       -> {"text", "engine"}  (file bytes in the request; read in memory, never stored)
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import re
 import uuid
 from decimal import Decimal
 
+import extract as extractor
 import rules
 import verify as verifier
 from verify import ApiError
@@ -51,6 +53,10 @@ def _client(name: str):
                 "s3", region_name=os.environ.get("AWS_REGION"),
                 config=Config(signature_version="s3v4", s3={"addressing_style": "virtual"}),
             )
+        elif name == "bedrock":
+            region = os.environ.get("BEDROCK_REGION") or os.environ.get("AWS_REGION") or "ap-south-1"
+            clients[name] = boto3.client("bedrock-runtime", region_name=region,
+                                         config=Config(read_timeout=25, retries={"max_attempts": 1}))
         elif name == "textract":
             region = os.environ.get("TEXTRACT_REGION") or os.environ.get("AWS_REGION") or "ap-south-1"
             clients[name] = boto3.client("textract", region_name=region)
@@ -71,14 +77,14 @@ def respond(status: int, body: dict | None) -> dict:
     }
 
 
-def _parse_body(event: dict) -> dict:
+def _parse_body(event: dict, max_bytes: int = MAX_BODY_BYTES) -> dict:
     raw = event.get("body") or ""
     if event.get("isBase64Encoded"):
         try:
             raw = base64.b64decode(raw).decode("utf-8")
         except (ValueError, UnicodeDecodeError) as exc:
             raise ApiError(400, "Body is not valid base64 UTF-8") from exc
-    if len(raw.encode("utf-8")) > MAX_BODY_BYTES:
+    if len(raw.encode("utf-8")) > max_bytes:
         raise ApiError(413, "Request body too large")
     if not raw.strip():
         raise ApiError(400, "Request body is required")
@@ -157,12 +163,19 @@ def verify(event):
     return 200, result
 
 
+def extract_text(event):
+    body = _parse_body(event, max_bytes=6 * 1024 * 1024)
+    return 200, extractor.extract(body, bedrock=_client("bedrock"), textract=_client("textract"),
+                                  model_id=extractor.model_id())
+
+
 ROUTES = {
     ("GET", "/health"): health,
     ("GET", "/schemes"): list_schemes,
     ("POST", "/eligibility"): eligibility,
     ("POST", "/upload-url"): upload_url,
     ("POST", "/verify"): verify,
+    ("POST", "/extract"): extract_text,
 }
 
 

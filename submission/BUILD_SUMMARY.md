@@ -32,10 +32,9 @@ Citizen's phone browser (EN / हिंदी, mobile-first)
    ├── Amazon API Gateway (HTTP API) .. /health /schemes /eligibility /upload-url /verify
    │      └── AWS Lambda (Python 3.12, arm64) — router, rule engine, OCR parsers, checks
    │             ├── Amazon DynamoDB ... scheme catalogue and eligibility rules
-   │             ├── Amazon S3 ......... temporary document uploads (private, auto-deleted after 1 day)
-   │             └── Amazon Textract ... OCR of certificates, marksheets, ID cards
+   │             └── Amazon Bedrock .... Nova Lite reads documents in Lambda memory (Textract backup)
    │
-   └── PUT file directly to S3 using a 5-minute presigned URL
+   └── document bytes are sent to Lambda over HTTPS, read in memory and discarded — never stored
 
 Infrastructure as code: AWS SAM / CloudFormation · Logs: Amazon CloudWatch · Permissions: AWS IAM
 ```
@@ -44,7 +43,9 @@ Infrastructure as code: AWS SAM / CloudFormation · Logs: Amazon CloudWatch · P
 
 **Eligibility flow:** `POST /eligibility` → Lambda evaluates every scheme's rule tree with three-valued logic (pass / fail / unknown) → returns *eligible* and *maybe* results with reasons.
 
-**Document flow:** `POST /upload-url` → the browser uploads directly to S3 → `POST /verify` → Lambda reads the file and calls Textract `DetectDocumentText`. Document-specific parsers (Aadhaar, income, caste, marksheet, domicile, disability, passbook, ration card) pull out fields. These are checked against the scheme's own limits and the user's answers, giving ✅ / ⚠️ / ❌ per check.
+**Document flow (zero-disk):** `POST /extract` with the file bytes → Lambda reads them **in memory** with **Amazon Bedrock (Nova Lite)** (Amazon Textract as a backup) and returns the text; nothing is written to S3 or disk. The browser then runs document-specific parsers (Aadhaar, income, caste, marksheet, passbook…) and the scheme's checks, giving ✅ / ⚠️ / ❌ per check. If AWS is unavailable the browser reads the document on-device, so live demos never fail.
+
+**Pre-check documents (4-document dossier):** Aadhaar is the root anchor; name and date of birth on the 10th marksheet, income/caste certificate and bank passbook are compared with it, expired certificates and PFMS/NPCI DBT bank problems (unseeded or minor accounts) are flagged, a 0–100 readiness score is shown, the Aadhaar number is masked on a canvas preview, and a fix-pack (one-and-same-person declaration, Aadhaar bank-seeding request letter) is generated in the browser.
 
 ## 3. AWS services and why we chose each
 
@@ -54,22 +55,21 @@ Infrastructure as code: AWS SAM / CloudFormation · Logs: Amazon CloudWatch · P
 | **Amazon API Gateway (HTTP API)** | Public JSON API, CORS, throttling (10 req/s, burst 20) | The cheapest, lowest-latency API Gateway type; throttling protects the Free Tier from abuse |
 | **AWS Lambda** (Python 3.12, arm64, 256 MB) | One function with an internal router: rule engine, presigning, OCR parsing, checks | Pay per request and scales to zero; Graviton (arm64) is about 20% cheaper; one function means one cold start |
 | **Amazon DynamoDB** (on-demand) | Scheme catalogue and rules | Serverless with no capacity planning; schemes are updated by re-seeding data, with no code redeploy |
-| **Amazon S3** | Temporary storage for uploaded documents | Presigned URLs let phones upload directly (no Lambda payload limits); private, encrypted, HTTPS-only, with a lifecycle rule deleting every file after 1 day |
-| **Amazon Textract** | OCR for certificates, marksheets, Aadhaar, passbooks | Managed OCR that handles phone photos and PDFs, with no ML model to host; available in Mumbai |
-| **AWS IAM** | Least-privilege role for the Lambda | Lambda may only read the schemes table, read and write `uploads/*` in our bucket, and call Textract |
+| **Amazon Bedrock (Nova Lite)** | Reads documents (photos and PDFs) in Lambda memory | Multimodal model that understands Indian certificates and passbooks; bytes are sent inline, so nothing is stored. **Amazon Textract** is the backup reader |
+| **AWS IAM** | Least-privilege role for the Lambda | Lambda may only read the schemes table, call Bedrock Nova Lite (InvokeModel / Converse) and Textract |
 | **Amazon CloudWatch Logs** | Lambda logs | 7-day retention, so cost stays near zero and data isn't kept longer than needed |
 | **AWS SAM / CloudFormation** | Whole backend defined in `backend/template.yaml` | Reproducible: `deploy.sh` builds everything in one command, and `sam delete` removes it |
 
 ## 4. Resilience: it keeps working when a service can't be reached
 
 - The **same rule engine** is written in JavaScript (browser) and Python (Lambda), and gives identical results on 300 random test profiles. If the API can't be reached, eligibility still works offline.
-- If Textract is unavailable, the API returns HTTP 503 and the site **automatically switches to on-device OCR** (Tesseract.js). The user still gets a document check.
-- *Current status:* our AWS account is newly created on the Free plan, and Textract is still returning `SubscriptionRequiredException` while the account activates. The Textract integration is deployed, and live document checks fall back to on-device OCR until activation completes.
+- If Bedrock and Textract are unavailable, `/extract` returns HTTP 503 and the site **automatically reads the document on-device** (Tesseract.js). The user still gets a full document check.
+- *Current status:* our AWS account is newly created and Amazon is still verifying it, so Bedrock currently returns `AccessDeniedException` ("account is being verified") and Textract `SubscriptionRequiredException`. The Bedrock integration is deployed and switches on automatically once AWS finishes verification; until then live checks are read on the device.
 
 ## 5. Privacy and security
 
 - **No login and no personal-data database.** Answers stay in the user's browser and are sent only with a request; the backend never stores them.
-- **Uploads** are private (Block Public Access, SSE-S3 encryption, HTTPS-only bucket policy), presigned URLs expire in 5 minutes, and files **auto-delete after 1 day**.
+- **Documents are never stored:** they travel over HTTPS to Lambda, are read in memory and discarded when the request ends. The Aadhaar number is masked on screen and in every output.
 - **Aadhaar and bank numbers are masked** (`XXXX XXXX 1234`) before leaving Lambda and are never logged. The Aadhaar checksum is verified locally, with no external lookup.
 - `/verify` only accepts keys under `uploads/<uuid>/`, rejects files over 5 MB, and only signs JPG / PNG / PDF uploads.
 - Results are labelled as a **pre-check**; the issuing department does the final verification.
@@ -82,7 +82,7 @@ Infrastructure as code: AWS SAM / CloudFormation · Logs: Amazon CloudWatch · P
 
 ## 7. Cost
 
-At about 1,000 users: roughly 5,000 Lambda invocations, 5,000 API calls, a few hundred Textract pages and a few MB in S3 (deleted daily). All of this is within Free Tier allowances, so the **expected bill is ₹0**.
+At about 1,000 users: roughly 5,000 Lambda invocations, 5,000 API calls, a few hundred Bedrock Nova Lite document reads and no stored files. All of this is within Free Tier allowances, so the **expected bill is ₹0**.
 
 ## 8. Next steps on AWS
 

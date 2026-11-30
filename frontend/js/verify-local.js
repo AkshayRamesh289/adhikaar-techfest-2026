@@ -631,6 +631,18 @@ export function runCheck(id, ctx) {
       return ex.ifsc ? ck(id, "pass", `IFSC ${ex.ifsc} found`) : ck(id, "warn", "IFSC code not found; the passbook page must show it");
     case "account_number_present":
       return ex.account_number ? ck(id, "pass", `Account number ${ex.account_number} found`) : ck(id, "warn", "Account number not found");
+    case "account_type": {
+      if (/\bminor\b/i.test(text)) return ck(id, "fail", "Minor savings account (operated by a guardian). Scholarship DBT is paid into the student's own regular savings account — convert it or open a regular account");
+      if (/\b(savings|SB)\b/i.test(text)) return ck(id, "pass", "Regular savings account");
+      return ck(id, "warn", "Could not read the account type; scholarships need a regular savings account");
+    }
+    case "dbt_seeding": {
+      if (/(un\s*-?\s*seeded|not\s+seeded|seeding\s*[:\-]?\s*(no|pending|inactive)|DBT\s*(status)?\s*[:\-]?\s*(inactive|disabled|no)\b)/i.test(text))
+        return ck(id, "fail", "Aadhaar is NOT seeded with NPCI for DBT — PFMS will reject scholarship payments to this account. Ask the bank to seed Aadhaar (NPCI mapper)");
+      if (/(NPCI|DBT|Aadhaar)[^\n]{0,40}\b(seeded|active|enabled|mapped|linked|yes)\b/i.test(text))
+        return ck(id, "pass", "Aadhaar seeded with NPCI — DBT-ready for PFMS payments");
+      return ck(id, "warn", "Could not confirm Aadhaar–NPCI (DBT) seeding; check with your bank before applying");
+    }
     default:
       return ck(id, "warn", "Check not supported offline");
   }
@@ -662,8 +674,56 @@ export function checkDocument({ docType, text, profile = {}, scheme = null, docT
   const validityMonths = info.validity_months !== undefined ? info.validity_months : (DEFAULT_VALIDITY[docType] ?? null);
   const limits = deriveLimits(scheme);
   const ctx = { extracted, text: t, profile, limits, validityMonths, now };
-  const checks = ids.map((id) => runCheck(id, ctx));
+  const allIds = docType === "bank_passbook" ? [...new Set([...ids, "account_type", "dbt_seeding"])] : ids;
+  const checks = allIds.map((id) => runCheck(id, ctx));
   return { docType, label: lbl, extracted, checks, status: worst(checks.map((c) => c.status)) };
+}
+
+/** Are two names the same person written differently (e.g. "KARTHIK RAJ" vs "R. KARTHIK")? */
+function initialsVariant(a, b) {
+  const x = cleanName(a).split(" "), y = cleanName(b).split(" ");
+  const full = (t) => t.filter((w) => w.length > 1), init = (t) => t.filter((w) => w.length === 1);
+  const [lx, ly] = [full(x), full(y)];
+  const shared = lx.filter((w) => ly.includes(w));
+  if (!shared.length) return false;
+  const rest = [...lx.filter((w) => !shared.includes(w)), ...ly.filter((w) => !shared.includes(w))];
+  const inits = [...init(x), ...init(y)];
+  return inits.length > 0 && rest.every((w) => inits.includes(w[0]));
+}
+
+/** Checks that compare documents with each other (name and date of birth consistency). */
+export function crossDocumentChecks(documents, labelOf = (d) => d.label || d.docType) {
+  const out = [];
+  const named = documents.filter((d) => d.extracted && d.extracted.name);
+  if (named.length >= 2) {
+    const ref = named.find((d) => d.docType === "aadhaar") || named[0];
+    const bad = [];
+    for (const d of named) {
+      if (d === ref) continue;
+      const a = cleanName(ref.extracted.name), b = cleanName(d.extracted.name);
+      const sim = nameSimilarity(a, b);
+      if (a !== b && (sim < 0.92 || initialsVariant(a, b))) bad.push({ d, b, initials: initialsVariant(a, b), sim });
+    }
+    if (!bad.length) out.push(ck("cross_name", "pass", `Name is identical on all ${named.length} documents ("${cleanName(ref.extracted.name)}")`));
+    for (const x of bad) out.push(ck("cross_name", "fail",
+      `Name differs between ${labelOf(ref)} ("${cleanName(ref.extracted.name)}") and ${labelOf(x.d)} ("${x.b}")` +
+      (x.initials ? " — initial vs full name. NSP/PFMS match names exactly: get the record corrected or attach a name-correction affidavit" : " — get it corrected before applying")));
+  }
+  const dobs = documents.filter((d) => d.extracted && d.extracted.dob);
+  if (dobs.length >= 2) {
+    const set = new Set(dobs.map((d) => d.extracted.dob));
+    out.push(set.size === 1 ? ck("cross_dob", "pass", `Date of birth matches on ${dobs.length} documents`)
+      : ck("cross_dob", "fail", `Date of birth differs across documents (${[...set].join(" vs ")})`));
+  }
+  return out;
+}
+
+/** 0–100 readiness score: pass = 1, warning = ½, fail or missing required document = 0. */
+export function dossierScore(documents, crossChecks = [], missingRequired = 0) {
+  const all = [...documents.flatMap((d) => d.checks || []), ...crossChecks];
+  const pts = all.reduce((s, c) => s + (c.status === "pass" ? 1 : c.status === "warn" ? 0.5 : 0), 0);
+  const total = all.length + missingRequired;
+  return total ? Math.round((pts / total) * 100) : 0;
 }
 
 export function buildVerifyResponse(schemeId, documents) {

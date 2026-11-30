@@ -12,6 +12,10 @@ Parameters:
       Region used for Amazon Textract. Textract is available in ap-south-1 (Mumbai);
       set to us-east-1 if your account/region reports it as unavailable. Documents are
       sent as bytes, so the bucket and Textract may be in different regions.
+  BedrockModelId:
+    Type: String
+    Default: apac.amazon.nova-lite-v1:0
+    Description: Amazon Bedrock model (cross-region inference profile) used to read documents in memory.
   AllowedOrigin:
     Type: String
     Default: "*"
@@ -28,6 +32,8 @@ Globals:
         TABLE_NAME: !Ref SchemesTable
         BUCKET_NAME: !Ref UploadsBucket
         TEXTRACT_REGION: !Ref TextractRegion
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+        BEDROCK_REGION: !Ref AWS::Region
         LOG_LEVEL: INFO
 
 Resources:
@@ -64,6 +70,12 @@ Resources:
               Effect: Allow
               Action: textract:DetectDocumentText
               Resource: "*"   # Textract does not support resource-level permissions
+            - Sid: BedrockRead
+              Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:Converse]
+              Resource:
+                - !Sub "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0"
+                - !Sub "arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*nova-lite*"
       Events:
         Health:
           Type: HttpApi
@@ -77,6 +89,9 @@ Resources:
         UploadUrl:
           Type: HttpApi
           Properties: { ApiId: !Ref HttpApi, Path: /upload-url, Method: POST }
+        Extract:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: /extract, Method: POST }
         Verify:
           Type: HttpApi
           Properties: { ApiId: !Ref HttpApi, Path: /verify, Method: POST }

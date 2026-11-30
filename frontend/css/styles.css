@@ -1764,3 +1764,58 @@ a.dcard:hover { transform: translateY(-1px); border-color: var(--line-2); }
 .qe-result .vr-l { margin: 12px 0 6px; }
 .qe-empty { display: flex; gap: 10px; align-items: center; padding: 18px 20px 6px; margin: 0; font-weight: 500; }
 .qe-card > .btn { margin: 8px 20px 0; }
+
+/* ---------------- Pre-check documents (dossier) */
+.doc-precheck { margin: 0 0 16px; }
+.dos-samples { display: grid; gap: 10px; margin: 4px 0 16px; }
+@media (min-width: 760px) { .dos-samples { grid-template-columns: 1fr 1fr; } }
+.dos-sample { display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px 18px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; transition: border-color .15s, transform .15s; }
+.dos-sample:hover { transform: translateY(-1px); border-color: var(--orange); }
+.dos-sample-a { background: var(--amber-tint); border-color: var(--amber-line); }
+.dos-sample-b { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 35%, transparent); }
+.dos-sample-b .dtile { background: var(--green); color: #fff; }
+.dos-grid { display: grid; gap: 12px; padding: 16px; }
+@media (min-width: 700px) { .dos-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .dos-grid { grid-template-columns: repeat(4, 1fr); } }
+.dos-slot { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.dos-slot.has { border-color: var(--line-2); background: var(--surface); }
+.dos-slot-head { display: flex; gap: 10px; align-items: flex-start; }
+.dos-slot-head .svc-ic { width: 36px; height: 36px; }
+.dos-slot-head b { display: block; font-size: .9375rem; }
+.dos-slot-head span:not(.svc-ic) { display: block; font-size: .75rem; color: var(--ink-3); line-height: 1.35; }
+.dos-prev { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; aspect-ratio: 900 / 560; }
+.dos-prev img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dos-prev.blur img { filter: blur(10px); }
+.dos-mask-badge { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; background: rgba(20, 20, 20, .8); color: #fff; font-size: .625rem; font-weight: 600; line-height: 1.25; }
+.dos-mask-badge .ic { width: 12px; height: 12px; }
+.dos-empty { display: grid; place-items: center; gap: 4px; aspect-ratio: 900 / 560; border: 2px dashed var(--line-2); border-radius: 10px; color: var(--ink-3); font-size: .8125rem; }
+.dos-pick { align-self: flex-start; }
+.dos-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 16px 18px; }
+.dos-busy { display: flex; align-items: center; gap: 10px; padding: 18px; color: var(--ink-2); }
+.dos-result { margin-top: 18px; }
+.dos-score { display: flex; align-items: center; gap: 20px; padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.dos-score h2 { margin: 2px 0 4px; font-size: 1.25rem; }
+.dos-score-l { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.dos-ring { --c: var(--green); flex: none; width: 108px; height: 108px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(closest-side, var(--surface) 78%, transparent 79%), conic-gradient(var(--c) calc(var(--p) * 1%), var(--surface-3) 0); }
+.dos-ring b { font-size: 2rem; line-height: 1; }
+.dos-ring span { font-size: .75rem; color: var(--ink-3); }
+.dos-warn .dos-ring { --c: #D98B1D; } .dos-fail .dos-ring { --c: #C0281C; }
+.dos-pass { border-color: color-mix(in srgb, var(--green) 40%, transparent); }
+.dos-warn { border-color: var(--amber-line); } .dos-fail { border-color: color-mix(in srgb, #C0281C 40%, transparent); }
+.dos-engine { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: .8125rem; color: var(--ink-3); }
+.dos-engine .ic { width: 14px; height: 14px; }
+.dos-table-wrap { overflow-x: auto; }
+.dos-table { width: 100%; border-collapse: collapse; font-size: .875rem; min-width: 640px; }
+.dos-table th, .dos-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.dos-table thead th { font-size: .75rem; color: var(--ink-3); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.dos-table thead th small { display: block; text-transform: none; letter-spacing: 0; color: var(--primary-text); }
+.dos-table tbody th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+.dos-table td.dif-ok { background: color-mix(in srgb, var(--green) 8%, transparent); }
+.dos-table td.dif-bad { background: color-mix(in srgb, #C0281C 9%, transparent); color: var(--ink); font-weight: 600; }
+.dos-table mark { background: #C0281C; color: #fff; padding: 0 3px; border-radius: 3px; }
+.dos-otr { margin: 12px 16px 16px; border-color: var(--amber-line); background: var(--amber-tint); }
+.dos-checks { display: grid; gap: 14px; padding: 16px 20px; }
+@media (min-width: 860px) { .dos-checks { grid-template-columns: 1fr 1fr; } }
+.dos-ck-group h3 { margin: 0 0 6px; font-size: .9375rem; }
+.dos-fix-body { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 20px; }
+.dos-fix-body .note { flex-basis: 100%; margin: 0; }

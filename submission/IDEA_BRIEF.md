@@ -27,7 +27,7 @@ Adhikaar is a free, mobile-first web app with no login. It does three jobs:
 
 | | What the user does | What Adhikaar does |
 |---|---|---|
-| **1. Verify my documents (starts here)** | Picks the scheme or scholarship they are applying for. Can first answer **only that scheme's 2–6 questions** to see "Am I eligible?", then uploads each document the scheme needs (income or caste certificate, Aadhaar, marksheet, bank passbook…) | Shows exactly which documents the scheme requires. Reads each upload (**Amazon Textract**, with on-device OCR as a fallback) and checks it against the scheme's own rules: income limit, category, marks, state, certificate validity and the name matching across documents. Flags **required documents that are missing**. Gives ✅ / ⚠️ / ❌ for every check. Aadhaar and bank numbers are always masked. |
+| **1. Verify my documents (starts here)** | Picks the scheme or scholarship they are applying for. Can first answer **only that scheme's 2–6 questions** to see "Am I eligible?", then uploads each document the scheme needs (income or caste certificate, Aadhaar, marksheet, bank passbook…) | Shows exactly which documents the scheme requires. Reads each upload in AWS Lambda memory with **Amazon Bedrock (Nova Lite)** — never stored — with on-device OCR as a fallback and checks it against the scheme's own rules: income limit, category, marks, state, certificate validity and the name matching across documents. Flags **required documents that are missing**. Gives ✅ / ⚠️ / ❌ for every check. **Pre-check documents** compares Aadhaar, 10th marksheet, income/caste certificate and bank passbook side by side, gives a 0–100 readiness score, flags PFMS/NPCI DBT bank problems and generates a printable fix-pack. Aadhaar and bank numbers are always masked. |
 | **2. Find every scheme I'm eligible for** | Answers 10–14 simple adaptive questions (age, state, income, category, studies, occupation…). Starts blank every time | A rule engine checks the answers against **56 central and Tamil Nadu schemes, scholarships and exams**. It shows *eligible* and *maybe* results and explains in plain words why each matches, what fails and what is still unknown. |
 | **3. Get my exam files ready** | Picks an exam and drops in all files at once | Every file slot is resized, cropped and compressed to the exact official KB and pixel limits, then downloaded as one ZIP. This runs **entirely on the phone**, so the files never leave the device. |
 
@@ -52,11 +52,11 @@ Why it matters:
 - **Three-valued eligibility logic** (pass / fail / unknown): "maybe" results tell people exactly which detail to confirm, instead of hiding schemes they might qualify for.
 - **Documents first, tied to scheme rules:** pick a scheme, answer only its few questions, then have every required document checked against that scheme's limits — including a warning for any required document that is missing.
 - **Batch exam file reducer:** one drop of files gives every slot ready to the exact spec. Existing tools do one file at a time and only cover one exam.
-- **Privacy by design:** no accounts and no personal-data database. Uploads are deleted automatically after 1 day, and ID numbers are masked.
+- **Privacy by design:** no accounts and no personal-data database. Documents are read in memory and never stored, and ID numbers are masked.
 
 ## 5. Why AWS
 
-Adhikaar is fully serverless on AWS in the Mumbai region (ap-south-1), close to users and keeping data in India. It uses Amplify Hosting, API Gateway, Lambda, DynamoDB, S3, Textract, IAM, CloudWatch and SAM. It scales from zero to thousands of users with no servers to manage and stays within the Free Tier at hackathon scale. Details are in the Build Summary.
+Adhikaar is fully serverless on AWS in the Mumbai region (ap-south-1), close to users and keeping data in India. It uses Amplify Hosting, API Gateway, Lambda, DynamoDB, Amazon Bedrock (Nova Lite), Textract, IAM, CloudWatch and SAM. It scales from zero to thousands of users with no servers to manage and stays within the Free Tier at hackathon scale. Details are in the Build Summary.
 
 ## 6. Roadmap
 

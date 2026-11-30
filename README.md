@@ -30,7 +30,7 @@ English & हिंदी, built mobile-first on AWS.
 | **Verify my documents** (start here) | Pick a scheme or scholarship → optionally answer only its 2–6 questions for an instant *Am I eligible?* → upload each required document. Every document is checked against that scheme's rules, and missing required documents are flagged. |
 | **Eligibility check** | 10–14 adaptive questions (blank every time) (age, state, income, category, studies, occupation…). A rule engine matches you against **56 central, Tamil Nadu and exam entries** and explains *why* you match, what failed and what's still unknown. |
 | **Scheme details** | Benefits, eligibility, required-documents checklist, **official apply link** and **source link** (myScheme / NSP / ministry portals). |
-| **Document pre-check** | Upload income/caste certificate, Aadhaar, marksheet, passbook… Text is read with **Amazon Textract** (or on-device OCR in demo mode) and checked against the scheme's rules: income limit, category, marks, state, name match across documents, certificate validity. Aadhaar is always masked. |
+| **Pre-check documents** | Load **Sample A** (problems) or **Sample B** (clean) in one click, or upload Aadhaar, 10th marksheet, income/caste certificate and bank passbook. Aadhaar is the anchor: a **side-by-side field comparison** highlights name / date-of-birth mismatches, expired certificates and **PFMS/NPCI DBT** bank problems (unseeded or minor account), gives a **0–100 readiness score**, masks the Aadhaar number on screen, and generates a **printable fix-pack** (one-and-same-person declaration, Aadhaar bank-seeding request). |
 | **Batch file reducer** | Pick an exam → every required file slot shown at once with its official limits → drop all files → **Reduce all** → download one ZIP. Images are cropped/resized/compressed to the exact KB & pixel range; PDFs are compressed; images are converted to PDF where required. Runs fully in the browser — files never leave the device. |
 
 <p>
@@ -48,8 +48,8 @@ Browser (static site, EN/हिंदी, mobile-first)  ──  AWS Amplify Hos
    └── Amazon API Gateway (HTTP API)
           └── AWS Lambda (Python 3.12, arm64)
                  ├── Amazon DynamoDB   schemes & eligibility rules
-                 ├── Amazon S3         temporary document uploads (auto-deleted after 1 day)
-                 └── Amazon Textract   reads text from uploaded certificates
+                 └── Amazon Bedrock    Nova Lite reads documents in Lambda memory — never stored
+                                       (Amazon Textract as backup; on-device OCR if AWS is unavailable)
        Amazon CloudWatch (logs)
 ```
 
@@ -64,7 +64,7 @@ switch on the AWS backend.
 
 ```
 frontend/   static site (index.html, css/, js/, data/, assets/) — deploy this folder to Amplify
-backend/    AWS SAM template + Lambda code (rules engine, Textract extractors, verifier) + tests + seed script
+backend/    AWS SAM template + Lambda code (rules engine, Bedrock/Textract document reader, extractors, verifier) + tests + seed script
 data/       schemes.json, exams.json, doc_types.json — the source data (copied into frontend/ and backend/)
 docs/       DEPLOY.md, ARCHITECTURE.md, screenshots
 CONTRACT.md shared data/API contract

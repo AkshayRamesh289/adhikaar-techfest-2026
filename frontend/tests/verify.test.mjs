@@ -172,7 +172,25 @@ test("domicile, disability, passbook", () => {
   const pb = V.checkDocument({ docType: "bank_passbook", text: PASSBOOK, profile: { name: "Ravi Kumar" }, now: NOW });
   assert.equal(pb.extracted.ifsc, "SBIN0001234");
   assert.equal(pb.extracted.account_number, "XXXXXXXX7890");
-  assert.equal(pb.status, "pass");
+  // This passbook does not show Aadhaar–NPCI (DBT) seeding, so that check can only warn.
+  assert.equal(statusOf(pb, "ifsc_present"), "pass");
+  assert.equal(statusOf(pb, "dbt_seeding"), "warn");
+  assert.equal(pb.status, "warn");
+  const seeded = V.checkDocument({ docType: "bank_passbook", text: PASSBOOK + "\nSavings Account\nAadhaar seeded with NPCI (DBT): Active", profile: { name: "Ravi Kumar" }, now: NOW });
+  assert.equal(statusOf(seeded, "dbt_seeding"), "pass");
+  const minor = V.checkDocument({ docType: "bank_passbook", text: PASSBOOK + "\nMinor Savings Account\nNPCI DBT Status: Unseeded", profile: { name: "Ravi Kumar" }, now: NOW });
+  assert.equal(statusOf(minor, "account_type"), "fail");
+  assert.equal(statusOf(minor, "dbt_seeding"), "fail");
+});
+
+test("cross-document name check catches initial vs full name", () => {
+  const a = { docType: "aadhaar", label: "Aadhaar", extracted: { name: "KARTHIK RAJ", dob: "2008-06-14" } };
+  const m = { docType: "marksheet", label: "Marksheet", extracted: { name: "R KARTHIK", dob: "2008-06-14" } };
+  const cross = V.crossDocumentChecks([a, m]);
+  assert.equal(cross.find((c) => c.id === "cross_name").status, "fail");
+  assert.equal(cross.find((c) => c.id === "cross_dob").status, "pass");
+  const same = V.crossDocumentChecks([a, { ...m, extracted: { name: "KARTHIK RAJ" } }]);
+  assert.equal(same.find((c) => c.id === "cross_name").status, "pass");
 });
 
 test("unreadable, non-verifiable and response envelope", () => {

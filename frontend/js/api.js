@@ -65,33 +65,36 @@ export async function checkEligibility(profile = {}) {
  * opts.onProgress?(done, total, label) is optional.
  */
 export async function verifyDocuments({ schemeId, profile = {}, files = [], onProgress } = {}) {
-  if (!isDemoMode()) {
-    try {
-      return await verifyLive({ schemeId, profile, files, onProgress });
-    } catch (e) {
-      console.warn("[adhikaar] live verify failed, running in-browser check:", e && e.message);
-    }
-  }
   return verifyLocal({ schemeId, profile, files, onProgress });
 }
 
-async function verifyLive({ schemeId, profile, files, onProgress }) {
-  const documents = [];
-  let done = 0;
-  for (const { docType, file } of files) {
-    if (file.size > (CONFIG.MAX_UPLOAD_BYTES || 5 * 1024 * 1024)) throw new Error(`${file.name} is larger than 5 MB`);
-    const contentType = file.type || guessType(file.name);
-    const up = await fetchJson("/upload-url", { fileName: file.name, contentType, docType });
-    const put = await fetch(up.uploadUrl, { method: "PUT", headers: { "Content-Type": contentType }, body: file });
-    if (!put.ok) throw new Error(`Upload failed: HTTP ${put.status}`);
-    documents.push({ key: up.key, docType });
-    onProgress && onProgress(++done, files.length + 1, "upload");
+/**
+ * Read a document's text. Live mode: the file bytes go straight to our Lambda (API Gateway),
+ * which reads them in memory with Amazon Bedrock (Nova Lite) and discards them — nothing is
+ * stored. If the API is unreachable, throttled or not yet enabled, fall back to on-device OCR.
+ * -> { text, engine: "aws" | "device" }
+ */
+export async function extractText(file) {
+  const max = Math.min(CONFIG.MAX_UPLOAD_BYTES || 5 * 1024 * 1024, 4 * 1024 * 1024);
+  if (!isDemoMode() && file && file.size <= max && !isHeic(file)) {
+    try {
+      const data = await fileToBase64(file);
+      const j = await fetchJson("/extract", { fileName: file.name || "document", contentType: file.type || guessType(file.name), data }, { timeoutMs: 30000 });
+      if (j && typeof j.text === "string" && j.text.trim()) return { text: j.text, engine: "aws", model: j.engine || "" };
+    } catch (e) {
+      console.warn("[adhikaar] /extract unavailable, reading on this device:", e && e.message);
+    }
   }
-  const res = await fetchJson("/verify", { schemeId, profile, documents }, { timeoutMs: 60000 });
-  onProgress && onProgress(files.length + 1, files.length + 1, "verify");
-  if (!res || !Array.isArray(res.documents)) throw new Error("Bad /verify response");
-  if (!res.disclaimer) res.disclaimer = DISCLAIMER;
-  return res;
+  return { text: await ocrFile(file), engine: "device" };
+}
+
+function fileToBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1] || "");
+    r.onerror = () => rej(r.error || new Error("read failed"));
+    r.readAsDataURL(file);
+  });
 }
 
 function guessType(name = "") {
@@ -113,14 +116,15 @@ async function verifyLocal({ schemeId, profile, files, onProgress }) {
     let text = "";
     let error = null;
     const needsText = !(info && info.verifiable === false) && !["photo", "signature"].includes(docType);
+    let engine = null;
     if (needsText) {
-      try { text = await ocrFile(file); } catch (e) { error = e; }
+      try { const r = await extractText(file); text = r.text; engine = r.engine; } catch (e) { error = e; }
     }
     if (error) {
       documents.push({ docType, label, extracted: {}, status: "warn",
         checks: [{ id: "readable", status: "warn", message: `Could not read this file: ${error.message || error}` }] });
     } else {
-      documents.push(checkDocument({ docType, text, profile, scheme, docTypeInfo: info, label }));
+      documents.push({ ...checkDocument({ docType, text, profile, scheme, docTypeInfo: info, label }), engine });
     }
     onProgress && onProgress(++done, files.length, label);
   }
@@ -163,6 +167,17 @@ export async function ocrFile(file) {
   const worker = await getWorker();
   const { data } = await worker.recognize(input);
   return (data && data.text) || "";
+}
+
+/** OCR an image File -> words with bounding boxes (for masking the Aadhaar number on screen). */
+export async function ocrWords(file) {
+  if (isHeic(file) || isPdf(file)) return [];
+  const worker = await getWorker();
+  const { data } = await worker.recognize(file, {}, { blocks: true });
+  const words = [];
+  for (const b of (data && data.blocks) || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) for (const w of l.words || []) words.push({ text: w.text, bbox: w.bbox });
+  if (!words.length && data && Array.isArray(data.words)) data.words.forEach((w) => words.push({ text: w.text, bbox: w.bbox }));
+  return words;
 }
 
 export async function terminateOcr() {

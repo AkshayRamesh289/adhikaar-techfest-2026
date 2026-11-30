@@ -212,6 +212,7 @@ async function getSchemeWithResult(id) {
 const NAV = [
   { route: "", key: "nav.home", short: "nav.home", ic: "home", group: "services" },
   { route: "documents", key: "nav.docs", short: "nav.docs_short", ic: "fileCheck", group: "services" },
+  { route: "precheck", key: "nav.precheck", short: "nav.precheck_short", ic: "shield", group: "services" },
   { route: "check", key: "nav.check", short: "nav.check_short", ic: "search", group: "services" },
   { route: "results", key: "nav.results", short: "nav.results_short", ic: "fileCheck", needResults: true, group: "services" },
   { route: "reducer", key: "nav.reducer", short: "nav.reducer_short", ic: "shrink", group: "services" },
@@ -321,7 +322,7 @@ function parseHash() {
   const parts = path.split("/").filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch (_) { return p; } });
   return { parts, query: new URLSearchParams(qs || "") };
 }
-const TITLES = { "": null, check: "wiz.title", results: "res.title", reducer: "red.title", about: "about.title", verify: "ver.title", documents: "docs.title" };
+const TITLES = { "": null, check: "wiz.title", results: "res.title", reducer: "red.title", about: "about.title", verify: "ver.title", documents: "docs.title", precheck: "dos.title" };
 
 async function router() {
   const { parts, query } = parseHash();
@@ -348,6 +349,7 @@ async function router() {
       case "results": return viewResults(main);
       case "scheme": return viewScheme(main, parts[1] || "");
       case "documents": return viewDocuments(main);
+      case "precheck": { const m = await import("./dossier.js"); return m.renderDossier(main, { t, icon, esc, toast, announce }); }
       case "verify": return viewVerify(main, parts[1] || "", query);
       case "reducer": return viewReducer(main, query);
       case "about": return viewAbout(main);
@@ -417,7 +419,7 @@ async function viewHome(main) {
         <div><h2 id="feat-h" class="panel-label">${esc(t("home.services_title"))}</h2><p class="panel-sub">${esc(t("home.services_sub"))}</p></div>
       </div>
       <div class="panel-body svc-list">
-        ${featureCard("fileCheck", "f2", "#/documents", "c2")}
+        ${featureCard("fileCheck", "f2", "#/precheck", "c2")}
         ${featureCard("search", "f1", "#/check", "c1")}
         ${featureCard("shrink", "f3", "#/reducer", "c3")}
       </div>
@@ -1272,6 +1274,11 @@ async function viewDocuments(main) {
   <div class="wrap-dash dash">
     <h1 class="dash-h1">${esc(t("docs.title"))}</h1>
     <p class="dash-sub">${esc(t("docs.sub"))}</p>
+    <a class="dcard dcard-lilac doc-precheck" href="#/precheck">
+      <span class="dtile-plain">${icon("shield")}</span>
+      <span class="dcard-txt"><b>${esc(t("dos.shortcut"))}</b><span>${esc(t("dos.shortcut_sub"))}</span></span>
+      <span class="dcard-go">${icon("arrowR")}</span>
+    </a>
     <ol class="doc-steps">
       <li><span class="step-n">1</span>${esc(t("docs.step1"))}</li>
       <li><span class="step-n">2</span>${esc(t("docs.step2"))}</li>
@@ -1855,7 +1862,7 @@ async function viewAbout(main) {
     <article class="about-sec">
       <h2 class="h2">${icon("cloud")}${esc(t("about.arch_t"))}</h2>
       <p>${esc(t("about.arch_b"))}</p>
-      <div class="arch" role="img" aria-label="Amplify Hosting → API Gateway → Lambda → DynamoDB, S3 and Textract">
+      <div class="arch" role="img" aria-label="Amplify Hosting → API Gateway → Lambda → DynamoDB, zero-disk processing and Amazon Bedrock">
         <div class="arch-col">
           <div class="arch-node user">${icon("phone")}<b>${isHi() ? "आपका फ़ोन" : "Your phone"}</b><span>${isHi() ? "ब्राउज़र · ऑफ़लाइन नियम-इंजन" : "Browser · offline rule engine"}</span></div>
         </div>
