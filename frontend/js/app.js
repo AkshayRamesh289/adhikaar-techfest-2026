@@ -310,6 +310,7 @@ function toggleLang() {
   setLang(isHi() ? "en" : "hi");
   renderChrome();
   S.mainView = null; // force re-render
+  S.keepWizard = true; // a language switch must not restart the questionnaire
   router();
 }
 
@@ -343,11 +344,11 @@ async function router() {
   await safeRender(async () => {
     switch (view) {
       case "": return viewHome(main);
-      case "check": return viewCheck(main, query);
+      case "check": return viewCheck(main, query, prev !== "check");
       case "results": return viewResults(main);
       case "scheme": return viewScheme(main, parts[1] || "");
       case "documents": return viewDocuments(main);
-      case "verify": return viewVerify(main, parts[1] || "");
+      case "verify": return viewVerify(main, parts[1] || "", query);
       case "reducer": return viewReducer(main, query);
       case "about": return viewAbout(main);
       default: return viewNotFound(main);
@@ -523,9 +524,14 @@ function normOptions(q) {
 }
 function isEmpty(v) { return v === undefined || v === null || v === "" || (typeof v === "number" && isNaN(v)); }
 
-async function viewCheck(main, query) {
+async function viewCheck(main, query, entering = false) {
   if (!M.questions || !allQuestions().length) { main.innerHTML = errorState(t("wiz.unavailable")); return; }
-  if (query.get("restart")) {
+  const keep = S.keepWizard; S.keepWizard = false;
+  // Opening "Check eligibility" (from home, menu or anywhere else) always starts with empty answers.
+  // Only "Edit answers" (?edit / ?q) keeps the previous ones.
+  const freshStart = entering && !keep && !query.get("edit") && !query.get("q");
+  if (query.get("restart") || freshStart) {
+    S.results = null; store.del(KEYS.results);
     S.profile = {}; saveProfile(); S.wiz = { current: null, history: [], dir: "fwd" };
     history.replaceState(null, "", "#/check");
   } else if (query.get("edit") || query.get("q")) {
@@ -1074,15 +1080,19 @@ function closeDrawer() {
 const MAX_UPLOAD = 5 * 1024 * 1024;
 function okType(f) { return /^image\//.test(f.type) || f.type === "application/pdf" || /\.(jpe?g|png|pdf|webp|heic)$/i.test(f.name); }
 
-async function viewVerify(main, id) {
+async function viewVerify(main, id, query = new URLSearchParams()) {
   main.innerHTML = loadingState();
   await ensureDocTypes();
   const r = await getSchemeWithResult(id);
   if (!r) { main.innerHTML = notFoundHTML(t("det.not_found")); return; }
   if (S.verify.schemeId !== id) {
     Object.values(S.verify.urls).forEach((u) => URL.revokeObjectURL(u));
-    S.verify = { schemeId: id, files: {}, urls: {}, name: S.profile.name || "", result: null, busy: false };
+    S.verify = { schemeId: id, files: {}, urls: {}, name: S.profile.name || "", result: null, busy: false, answers: {}, qeResult: null };
   }
+  if (!S.verify.answers) S.verify.answers = {};
+  const qs = schemeQuestions(r);
+  const startTab = S.verify.result ? "docs" : (query.get("tab") === "elig" ? "elig" : (S.verify.tab || "docs"));
+  S.verify.tab = startTab;
   const docs = (r.documents || []).length ? r.documents : [{ type: "aadhaar", required: true }, { type: "income_certificate", required: true }];
   S.verify.docs = docs;
   const nReq = docs.filter((d) => d.required !== false).length;
@@ -1094,8 +1104,25 @@ async function viewVerify(main, id) {
       <span class="ph-ic">${icon("fileCheck")}</span>
       <div><h1 class="h1">${esc(t("ver.title"))}</h1>
       <p class="ph-for">${esc(t("ver.for"))}: <b>${esc(pick(r, "name"))}</b></p>
-      <p class="muted">${esc(t("ver.sub"))}</p></div>
+      <p class="muted">${esc(t("qe.page_sub"))}</p></div>
     </header>
+    <div class="vtabs" role="tablist" aria-label="${esc(pick(r, "name"))}">
+      <button type="button" role="tab" class="vtab" id="tab-elig" aria-controls="pane-elig" aria-selected="${startTab === "elig"}">
+        <span class="vtab-ic">${icon("search")}</span>
+        <span class="vtab-txt"><b>${esc(t("qe.tab_elig"))}</b><span>${esc(qs.length ? t("qe.tab_elig_sub", { n: qs.length }) : t("qe.tab_elig_none"))}</span></span>
+      </button>
+      <button type="button" role="tab" class="vtab" id="tab-docs" aria-controls="pane-docs" aria-selected="${startTab === "docs"}">
+        <span class="vtab-ic">${icon("fileCheck")}</span>
+        <span class="vtab-txt"><b>${esc(t("qe.tab_docs"))}</b><span>${esc(t("qe.tab_docs_sub", { n: docs.length }))}</span></span>
+      </button>
+    </div>
+
+    <section id="pane-elig" role="tabpanel" aria-labelledby="tab-elig" class="vpane" ${startTab === "elig" ? "" : "hidden"}>
+      ${quickEligHTML(r, qs)}
+    </section>
+
+    <section id="pane-docs" role="tabpanel" aria-labelledby="tab-docs" class="vpane" ${startTab === "docs" ? "" : "hidden"}>
+    <p class="muted vpane-intro">${esc(t("ver.sub"))}</p>
     <div class="note">${icon("clipboard")}<span><b>${esc(t("docs.needs", { n: docs.length, r: nReq }))}</b> ${docs.map((d) => esc(docLabel(d.type)) + (d.required !== false ? "" : ` (${esc(t("docs.optional"))})`)).join(" · ")}</span></div>
     <p class="note ${demo ? "note-demo" : ""}">${icon(demo ? "phone" : "lock")}<span>${esc(t(demo ? "ver.demo_note" : "ver.live_note"))}</span></p>
     <form id="ver-form" class="ver-form" novalidate>
@@ -1110,6 +1137,7 @@ async function viewVerify(main, id) {
       </div>
     </form>
     <div id="ver-out" aria-live="polite"></div>
+    </section>
   </section>`;
 
   const form = $("#ver-form");
@@ -1117,6 +1145,113 @@ async function viewVerify(main, id) {
   docs.forEach((d) => wireUploadSlot(d));
   form.addEventListener("submit", (e) => { e.preventDefault(); runVerify(r); });
   if (S.verify.result) renderVerifyResult(S.verify.result);
+  const showTab = (tab) => {
+    S.verify.tab = tab;
+    ["elig", "docs"].forEach((k) => {
+      $(`#tab-${k}`).setAttribute("aria-selected", String(k === tab));
+      $(`#pane-${k}`).hidden = k !== tab;
+    });
+  };
+  $("#tab-elig").addEventListener("click", () => showTab("elig"));
+  $("#tab-docs").addEventListener("click", () => showTab("docs"));
+  $$('[role="tab"]', main).forEach((b, i, all) => b.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const n = all[(i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length]; n.focus(); n.click();
+  }));
+  wireQuickElig(r, qs, showTab);
+}
+
+/* ---------- quick eligibility for one scheme: only the questions its rules need */
+function ruleFields(node, acc = new Set()) {
+  if (!node) return acc;
+  if (Array.isArray(node.all) || Array.isArray(node.any)) { (node.all || node.any).forEach((c) => ruleFields(c, acc)); return acc; }
+  if (node.field) acc.add(node.field);
+  return acc;
+}
+function schemeQuestions(scheme) {
+  const f = ruleFields(scheme.rules);
+  if (scheme.level === "state") f.add("state");
+  if (f.has("disability_percent")) f.add("disability");
+  return allQuestions().filter((q) => f.has(q.id) && q.type !== "text");
+}
+function qeOptions(q) {
+  if (q.options && q.options.length) return q.options;
+  return [{ value: true, label: "Yes", label_hi: "हाँ" }, { value: false, label: "No", label_hi: "नहीं" }];
+}
+function quickEligHTML(r, qs) {
+  if (!qs.length) return `<div class="qe-card"><p class="qe-empty">${icon("check")}${esc(t("qe.none"))}</p>
+    <button type="button" class="btn btn-accent" data-go-docs>${icon("fileCheck")}${esc(t("qe.next_docs"))}</button></div>`;
+  const field = (q) => {
+    const help = pick(q, "help");
+    let ctrl;
+    if (q.type === "number") {
+      ctrl = `<input class="text-input qe-num" id="qe-${q.id}" name="${q.id}" type="number" inputmode="numeric" min="${q.min ?? 0}"${q.max != null ? ` max="${q.max}"` : ""} step="${q.step || "any"}" placeholder="${esc(pick(q, "placeholder") || "")}">`;
+    } else if (q.type === "select") {
+      ctrl = `<select class="text-input qe-sel" id="qe-${q.id}" name="${q.id}"><option value="">${esc(t("qe.select"))}</option>${(q.options || []).map((o) => `<option value="${esc(o.value)}">${esc(pick(o, "label"))}</option>`).join("")}</select>`;
+    } else {
+      ctrl = `<div class="qe-chips" role="radiogroup" aria-labelledby="qe-l-${q.id}">${qeOptions(q).map((o, i) => `
+        <label class="qe-chip"><input type="radio" name="${q.id}" value="${esc(String(o.value))}" data-type="${typeof o.value}"><span>${esc(pick(o, "label"))}</span></label>`).join("")}</div>`;
+    }
+    return `<div class="qe-q">
+      <p class="qe-label" id="qe-l-${q.id}">${q.type === "number" || q.type === "select" ? `<label for="qe-${q.id}">${esc(pick(q, "label"))}</label>` : esc(pick(q, "label"))}</p>
+      ${help ? `<p class="qe-help">${esc(help)}</p>` : ""}
+      ${ctrl}
+    </div>`;
+  };
+  return `<form class="qe-card" id="qe-form" novalidate>
+    <div class="qe-head">
+      <span class="dtile">${icon("clipboard")}</span>
+      <div><h2 class="qe-title">${esc(t("qe.title"))}</h2><p class="qe-sub">${esc(t("qe.sub", { n: qs.length }))}</p></div>
+    </div>
+    <div class="qe-qs">${qs.map(field).join("")}</div>
+    <div class="qe-actions">
+      <button type="submit" class="btn btn-accent btn-lg">${icon("search")}${esc(t("qe.check"))}</button>
+      <button type="reset" class="btn btn-quiet">${icon("refresh")}${esc(t("qe.reset"))}</button>
+    </div>
+    <div id="qe-out" aria-live="polite"></div>
+  </form>`;
+}
+function wireQuickElig(r, qs, showTab) {
+  $$("[data-go-docs]").forEach((b) => b.addEventListener("click", () => showTab("docs")));
+  const form = $("#qe-form");
+  if (!form) return;
+  const read = () => {
+    const a = {};
+    qs.forEach((q) => {
+      if (q.type === "number") { const v = form.elements[q.id].value; if (v !== "") a[q.id] = Number(v); }
+      else if (q.type === "select") { const v = form.elements[q.id].value; if (v) a[q.id] = v; }
+      else {
+        const c = form.querySelector(`input[name="${q.id}"]:checked`);
+        if (c) a[q.id] = c.dataset.type === "boolean" ? c.value === "true" : c.value;
+      }
+    });
+    return a;
+  };
+  form.addEventListener("reset", () => { S.verify.answers = {}; setTimeout(() => { $("#qe-out").innerHTML = ""; }, 0); });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const answers = read();
+    S.verify.answers = answers;
+    const res = M.engine && M.engine.evaluateScheme ? M.engine.evaluateScheme(r, answers) : null;
+    const out = $("#qe-out");
+    if (!res) { out.innerHTML = `<div class="banner banner-fail">${icon("alert")}<b>${esc(t("common.error"))}</b></div>`; return; }
+    const st = res.status === "eligible" ? "pass" : res.status === "maybe" ? "warn" : "fail";
+    const list = (items, cls, mark) => items.map((x) => `<li class="ck-${cls}"><span class="ck-ic">${mark}</span><span>${esc(x)}</span></li>`).join("");
+    out.innerHTML = `<div class="qe-result qe-${st}">
+      <div class="banner banner-${st}"><span class="banner-ic">${icon(st === "pass" ? "check" : st === "fail" ? "x" : "alert")}</span>
+        <div><b>${esc(t(`qe.res_${res.status}`))}</b><p>${esc(pick(r, "name"))}</p></div></div>
+      ${(res.reasons || []).length ? `<p class="vr-l">${esc(t("qe.why_pass"))}</p><ul class="checks">${list(res.reasons, "pass", "✅")}</ul>` : ""}
+      ${(res.failed || []).length ? `<p class="vr-l">${esc(t("qe.why_fail"))}</p><ul class="checks">${list(res.failed, "fail", "❌")}</ul>` : ""}
+      ${(res.unknown || []).length ? `<p class="vr-l">${esc(t("qe.why_unknown"))}</p><ul class="checks">${list(res.unknown, "warn", "⚠️")}</ul>` : ""}
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" data-go-docs>${icon("fileCheck")}${esc(t("qe.next_docs"))}</button>
+        ${r.apply_url ? `<a class="btn btn-ghost" href="${esc(r.apply_url)}" target="_blank" rel="noopener">${esc(t("qe.apply"))}${icon("ext")}</a>` : ""}
+      </div>
+    </div>`;
+    $$("[data-go-docs]", out).forEach((b) => b.addEventListener("click", () => { showTab("docs"); $("#tab-docs").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }); }));
+    out.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+    announce(t(`qe.res_${res.status}`));
+  });
 }
 async function viewDocuments(main) {
   main.innerHTML = loadingState();
@@ -1127,7 +1262,7 @@ async function viewDocuments(main) {
   const row = (sc) => {
     const docs = sc.documents || [];
     const req = docs.filter((d) => d.required !== false).length;
-    return `<li><a class="svc doc-pick" href="#/verify/${encodeURIComponent(sc.id)}" data-q="${esc((sc.name + " " + (sc.name_hi || "") + " " + (sc.tags || []).join(" ")).toLowerCase())}">
+    return `<li><a class="svc doc-pick" href="#/verify/${encodeURIComponent(sc.id)}?tab=elig" data-q="${esc((sc.name + " " + (sc.name_hi || "") + " " + (sc.tags || []).join(" ")).toLowerCase())}">
       <span class="svc-ic">${icon(CAT_ICON[sc.category] || "file")}</span>
       <span class="svc-txt"><b>${esc(pick(sc, "name"))}</b><span>${esc(levelLabel(sc))} · ${esc(typeLabel(sc.type))} · ${esc(t("docs.count", { n: docs.length || 2, r: req || 2 }))}${ok.has(sc.id) ? ` · <b class="doc-match">${esc(t("docs.matches"))}</b>` : ""}</span></span>
       <span class="svc-go">${esc(t("docs.pick"))}${icon("arrowR")}</span>
@@ -1267,7 +1402,7 @@ async function runVerify(r) {
     } else if (a && typeof a === "object" && a.stage) onProgress(a.stage);
   };
   try {
-    const profile = { ...S.profile };
+    const profile = { ...S.profile, ...(S.verify.answers || {}) };
     const nm = (S.verify.name || "").trim();
     if (nm) profile.name = nm;
     const res = await M.api.verifyDocuments({ schemeId: r.id, profile, files, onProgress });
