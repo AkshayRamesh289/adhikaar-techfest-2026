@@ -33,6 +33,10 @@ English & हिंदी, built mobile-first on AWS.
 | **Pre-check documents** | Load **Sample A** (problems) or **Sample B** (clean) in one click, or upload Aadhaar, 10th marksheet, income/caste certificate and bank passbook. Aadhaar is the anchor: a **side-by-side field comparison** highlights name / date-of-birth mismatches, expired certificates and **PFMS/NPCI DBT** bank problems (unseeded or minor account), gives a **0–100 readiness score**, masks the Aadhaar number on screen, and generates a **printable fix-pack** (one-and-same-person declaration, Aadhaar bank-seeding request). |
 | **Batch file reducer** | Pick an exam → every required file slot shown at once with its official limits → drop all files → **Reduce all** → download one ZIP. Images are cropped/resized/compressed to the exact KB & pixel range; PDFs are compressed; images are converted to PDF where required. Runs fully in the browser — files never leave the device. |
 
+**Pre-check documents** — Sample A: cross-document comparison, PFMS/NPCI bank audit and readiness score
+
+![Pre-check documents](docs/screenshots/precheck-desktop-light.jpg)
+
 <p>
 <img src="docs/screenshots/documents-mobile-light.jpg" width="24%">
 <img src="docs/screenshots/quick-eligibility-mobile-light.jpg" width="24%">

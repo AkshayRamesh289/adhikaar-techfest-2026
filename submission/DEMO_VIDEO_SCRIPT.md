@@ -26,6 +26,12 @@
 **Screen:** Tap **Now verify my documents** → the list of required documents → upload the sample income certificate → **Check documents** → results with ✅ / ⚠️ / ❌ and the **"required document not uploaded"** warning.
 > "Then she uploads her documents. Adhikaar reads each one and checks it against this scholarship's rules: is the income under the limit, is the certificate valid, does the name match? It even tells her which required document is still missing. She fixes problems **now**, not after a rejection. Aadhaar is always masked, and uploads auto-delete in a day."
 
+### (optional, +25 s) · Pre-check documents with one-click samples
+**Screen:** Menu → **Pre-check documents** → **Load Sample A** → score **37/100 "High risk of rejection"** → scroll the side-by-side table (KARTHIK RAJ vs **R.** KARTHIK, expired FY 2025-26 income certificate, minor + Aadhaar-unseeded bank account) → the two fix-pack buttons → **Load Sample B** → **100/100 "Ready to submit"**.
+**Say:**
+> "Don't know the scheme yet? Pre-check documents compares the four core documents with Aadhaar. Here the marksheet name differs, the income certificate has expired and the bank account isn't seeded for DBT — 37 out of 100. Adhikaar even generates the fixes: a one-and-same-person declaration and a bank seeding letter. A clean set scores 100."
+*(If you add this part, shorten Feature 2 to keep the video under 3:00.)*
+
 ### 1:10 – 1:45 · Feature 2: every scheme I'm eligible for
 **Screen:** Open **Check eligibility** (questions start blank) → answer quickly as a student → results appear → open one scholarship → **Official apply link** → zoom on **"Checked by Adhikaar cloud"**.
 **Say:**
