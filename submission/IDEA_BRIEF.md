@@ -40,6 +40,7 @@ Each scheme page has benefits, a document checklist, and links to the **official
 - **Persons with disability and senior citizens:** disability-specific schemes and pensions.
 
 Why it matters:
+
 - **Cuts the agent fee to zero.** No login, no app install, and it works on a basic Android phone over a slow connection.
 - **Fewer rejected applications.** Problems are caught before the citizen submits, not weeks later.
 - **Explainable, not a black box.** Every result says *why*, so people trust it and can correct their answers.
